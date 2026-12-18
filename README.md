@@ -4,7 +4,7 @@
 
 ESP32CubeMX 是一款中文桌面工具。选好芯片或模组后，你可以在封装图上分配信号，在左侧调整外设参数，随时查看诊断结果和即将生成的 C 代码。规划引脚时无需连接开发板。
 
-[安装](#安装) · [创建第一个工程](#创建第一个工程) · [支持的硬件](#支持的硬件) · [许可证](#许可证)
+**[下载 Windows x64 免安装版](https://github.com/lilyw1305-sys/ESP32CubeMX/releases/latest)** · [从源码运行](#从源码运行) · [创建第一个工程](#创建第一个工程) · [支持的硬件](#支持的硬件)
 
 ![ESP32-S3-WROOM-1 引脚规划界面，左侧设置 UART1，底部列出已分配的引脚和路由](screenshots/pinout.png)
 
@@ -21,9 +21,15 @@ ESP32CubeMX 是一款中文桌面工具。选好芯片或模组后，你可以�
 | 管理组件 | 离线浏览精选组件，按目标芯片筛选，也可主动在线检索。选择依赖后预览 `main/idf_component.yml`。 |
 | 生成工程 | 预览 C 源码、头文件、CMake 配置和 `sdkconfig.defaults`。再次生成时保留指定用户代码区。 |
 
-## 安装
+## Windows 免安装版
 
-需要 **Python 3.12 或更高版本**。推荐在虚拟环境中安装，pip 会自动安装 PySide6、Pydantic 和 Jinja2。只有编译导出的工程时才需要 [ESP-IDF v6.1](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32/get-started/index.html)。
+在 [GitHub Releases](https://github.com/lilyw1305-sys/ESP32CubeMX/releases) 的 **Assets** 中下载文件名以 `Windows-x64.exe` 结尾的程序，双击即可启动。程序已包含 Python、Qt、芯片数据库和代码模板，无需另装 Python 或运行安装向导。
+
+首次启动时，程序会把运行文件解压到临时目录，可能需要等待几秒。规划引脚和生成工程无需安装 ESP-IDF，编译导出的工程需要 [ESP-IDF v6.1](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32/get-started/index.html)。
+
+## 从源码运行
+
+需要 **Python 3.12 或更高版本**。推荐在虚拟环境中安装，pip 会自动安装 PySide6、Pydantic 和 Jinja2。
 
 先获取源码。也可以在 GitHub 点击 **Code → Download ZIP**，解压后进入含有 `pyproject.toml` 的目录。
 
