@@ -1,0 +1,5 @@
+idf_component_register(SRCS "main.c" "esp32mx_periph.c"
+                       INCLUDE_DIRS "."
+                       PRIV_REQUIRES {{ components | join(" ") }})
+# USER CODE BEGIN COMPONENT
+# USER CODE END COMPONENT

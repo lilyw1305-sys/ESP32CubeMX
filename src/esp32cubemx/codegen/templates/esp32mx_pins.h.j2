@@ -1,0 +1,8 @@
+#pragma once
+#include "driver/gpio.h"
+{% for name, gpio, route in pins %}
+/* {{ route }} */
+#define {{ name }} GPIO_NUM_{{ gpio }}
+{% endfor %}
+/* USER CODE BEGIN PIN_DEFINITIONS */
+/* USER CODE END PIN_DEFINITIONS */

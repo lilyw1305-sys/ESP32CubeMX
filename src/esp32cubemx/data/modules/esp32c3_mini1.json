@@ -1,0 +1,448 @@
+{
+  "module_id": "esp32c3_mini1",
+  "display_name": "ESP32-C3-MINI-1",
+  "chip_id": "esp32c3",
+  "package_name": "53 焊盘（含中心及四个内侧接地焊盘）",
+  "has_pcb_antenna": true,
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "3V3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "left",
+      "order_on_side": 3,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 5,
+      "name": "IO2",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 4,
+      "gpio": 2
+    },
+    {
+      "pin_number": 6,
+      "name": "IO3",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 5,
+      "gpio": 3
+    },
+    {
+      "pin_number": 7,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "left",
+      "order_on_side": 6,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 8,
+      "name": "EN",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 7
+    },
+    {
+      "pin_number": 9,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "left",
+      "order_on_side": 8,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 10,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "left",
+      "order_on_side": 9,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 11,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 10
+    },
+    {
+      "pin_number": 12,
+      "name": "IO0",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 0,
+      "gpio": 0
+    },
+    {
+      "pin_number": 13,
+      "name": "IO1",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 1,
+      "gpio": 1
+    },
+    {
+      "pin_number": 14,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "bottom",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 15,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "bottom",
+      "order_on_side": 3,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 16,
+      "name": "IO10",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 4,
+      "gpio": 10
+    },
+    {
+      "pin_number": 17,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "bottom",
+      "order_on_side": 5,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 18,
+      "name": "IO4",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 6,
+      "gpio": 4
+    },
+    {
+      "pin_number": 19,
+      "name": "IO5",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 7,
+      "gpio": 5
+    },
+    {
+      "pin_number": 20,
+      "name": "IO6",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 8,
+      "gpio": 6
+    },
+    {
+      "pin_number": 21,
+      "name": "IO7",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 9,
+      "gpio": 7
+    },
+    {
+      "pin_number": 22,
+      "name": "IO8",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 10,
+      "gpio": 8
+    },
+    {
+      "pin_number": 23,
+      "name": "IO9",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 11,
+      "gpio": 9
+    },
+    {
+      "pin_number": 24,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "bottom",
+      "order_on_side": 12,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 25,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 10,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 26,
+      "name": "IO18",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 18
+    },
+    {
+      "pin_number": 27,
+      "name": "IO19",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 19
+    },
+    {
+      "pin_number": 28,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 7,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 29,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 6,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 30,
+      "name": "RXD0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 20
+    },
+    {
+      "pin_number": 31,
+      "name": "TXD0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 21
+    },
+    {
+      "pin_number": 32,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 3,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 33,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 2,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 34,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 1,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 35,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 0,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 36,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 12
+    },
+    {
+      "pin_number": 37,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 11
+    },
+    {
+      "pin_number": 38,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 10
+    },
+    {
+      "pin_number": 39,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 9
+    },
+    {
+      "pin_number": 40,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 8
+    },
+    {
+      "pin_number": 41,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 7
+    },
+    {
+      "pin_number": 42,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 6
+    },
+    {
+      "pin_number": 43,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 5
+    },
+    {
+      "pin_number": 44,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 4
+    },
+    {
+      "pin_number": 45,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 3
+    },
+    {
+      "pin_number": 46,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 47,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 48,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 49,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "中心裸露接地焊盘组。"
+    },
+    {
+      "pin_number": 50,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "center",
+      "order_on_side": 1,
+      "description": "内侧右上角接地焊盘。"
+    },
+    {
+      "pin_number": 51,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "center",
+      "order_on_side": 2,
+      "description": "内侧右下角接地焊盘。"
+    },
+    {
+      "pin_number": 52,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "center",
+      "order_on_side": 3,
+      "description": "内侧左下角接地焊盘。"
+    },
+    {
+      "pin_number": 53,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "center",
+      "order_on_side": 4,
+      "description": "内侧左上角接地焊盘。"
+    }
+  ],
+  "unexposed_gpios": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "variants": {
+    "N4": {
+      "variant_id": "N4",
+      "display_name": "N4 · 4 MB (−40…85 °C)",
+      "flash_size_mb": 4,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "ESP32-C3-MINI-1-N4，片内封装 Flash，无 PSRAM。 此型号为 v0.4 芯片修订；原厂标记为 NRND，新设计可另查 N4X。"
+    },
+    "H4": {
+      "variant_id": "H4",
+      "display_name": "H4 · 4 MB (−40…105 °C)",
+      "flash_size_mb": 4,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "ESP32-C3-MINI-1-H4，高温版本，无 PSRAM。 此型号为 v0.4 芯片修订；原厂标记为 NRND，新设计可另查 H4X。"
+    }
+  },
+  "default_variant": "N4"
+}

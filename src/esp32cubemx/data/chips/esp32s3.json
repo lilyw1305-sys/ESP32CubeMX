@@ -1,0 +1,1879 @@
+{
+  "chip_id": "esp32s3",
+  "display_name": "ESP32-S3",
+  "package_name": "QFN56",
+  "idf_target": "esp32s3",
+  "arch": "xtensa",
+  "has_wifi": true,
+  "has_ble": true,
+  "has_ieee802154": false,
+  "has_psram_support": true,
+  "preliminary": false,
+  "periph_caps": {
+    "dma_arch": "gdma",
+    "gdma_tx_channels": 5,
+    "gdma_rx_channels": 5,
+    "uart_instances": [
+      "UART0",
+      "UART1",
+      "UART2"
+    ],
+    "i2c_instances": [
+      "I2C0",
+      "I2C1"
+    ],
+    "i2c_max_speed_hz": 400000,
+    "i3c_instances": [],
+    "spi_instances": [
+      "SPI2",
+      "SPI3"
+    ],
+    "spi_max_clock_hz": 80000000,
+    "i2s_instances": [
+      "I2S0",
+      "I2S1"
+    ],
+    "twai_instances": [
+      "TWAI0"
+    ],
+    "twai_supports_fd": false,
+    "twai_max_bitrate_hz": 1000000,
+    "twai_max_data_bitrate_hz": 0,
+    "ledc_channels": 8,
+    "mcpwm_instances": [
+      "MCPWM0",
+      "MCPWM1"
+    ],
+    "rmt_channels": 8,
+    "rmt_supports_dma": true,
+    "gptimer_instances": [
+      "GPTIMER0",
+      "GPTIMER1",
+      "GPTIMER2",
+      "GPTIMER3"
+    ],
+    "pcnt_units": [
+      "PCNT0",
+      "PCNT1",
+      "PCNT2",
+      "PCNT3"
+    ],
+    "adc_units": [
+      "ADC1",
+      "ADC2"
+    ],
+    "adc_supports_dma": true,
+    "dac_channels": [],
+    "dac_supports_dma": false,
+    "parlio_instances": [],
+    "parlio_bitscrambler": false,
+    "sdmmc_instances": [
+      "SDMMC0"
+    ],
+    "emac_instances": [],
+    "emac_max_speed_mbps": 0,
+    "usb_otg_instances": [
+      "USB_OTG0"
+    ],
+    "usb_otg_high_speed": false,
+    "lcd_cam_supported": true,
+    "mipi_dsi_supported": false,
+    "mipi_csi_supported": false
+  },
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "LNA_IN",
+      "pin_type": "rf",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "VDD3P3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "VDD3P3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "CHIP_PU",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 3
+    },
+    {
+      "pin_number": 5,
+      "name": "GPIO0",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 4,
+      "gpio": 0
+    },
+    {
+      "pin_number": 6,
+      "name": "GPIO1",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 5,
+      "gpio": 1
+    },
+    {
+      "pin_number": 7,
+      "name": "GPIO2",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 6,
+      "gpio": 2
+    },
+    {
+      "pin_number": 8,
+      "name": "GPIO3",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 7,
+      "gpio": 3
+    },
+    {
+      "pin_number": 9,
+      "name": "GPIO4",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 8,
+      "gpio": 4
+    },
+    {
+      "pin_number": 10,
+      "name": "GPIO5",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 9,
+      "gpio": 5
+    },
+    {
+      "pin_number": 11,
+      "name": "GPIO6",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 10,
+      "gpio": 6
+    },
+    {
+      "pin_number": 12,
+      "name": "GPIO7",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 11,
+      "gpio": 7
+    },
+    {
+      "pin_number": 13,
+      "name": "GPIO8",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 12,
+      "gpio": 8
+    },
+    {
+      "pin_number": 14,
+      "name": "GPIO9",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 13,
+      "gpio": 9
+    },
+    {
+      "pin_number": 15,
+      "name": "GPIO10",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 0,
+      "gpio": 10
+    },
+    {
+      "pin_number": 16,
+      "name": "GPIO11",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 1,
+      "gpio": 11
+    },
+    {
+      "pin_number": 17,
+      "name": "GPIO12",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 2,
+      "gpio": 12
+    },
+    {
+      "pin_number": 18,
+      "name": "GPIO13",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 3,
+      "gpio": 13
+    },
+    {
+      "pin_number": 19,
+      "name": "GPIO14",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 4,
+      "gpio": 14
+    },
+    {
+      "pin_number": 20,
+      "name": "VDD3P3_RTC",
+      "pin_type": "power",
+      "side": "bottom",
+      "order_on_side": 5
+    },
+    {
+      "pin_number": 21,
+      "name": "XTAL_32K_P",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 6,
+      "gpio": 15
+    },
+    {
+      "pin_number": 22,
+      "name": "XTAL_32K_N",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 7,
+      "gpio": 16
+    },
+    {
+      "pin_number": 23,
+      "name": "GPIO17",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 8,
+      "gpio": 17
+    },
+    {
+      "pin_number": 24,
+      "name": "GPIO18",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 9,
+      "gpio": 18
+    },
+    {
+      "pin_number": 25,
+      "name": "GPIO19",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 10,
+      "gpio": 19
+    },
+    {
+      "pin_number": 26,
+      "name": "GPIO20",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 11,
+      "gpio": 20
+    },
+    {
+      "pin_number": 27,
+      "name": "GPIO21",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 12,
+      "gpio": 21
+    },
+    {
+      "pin_number": 28,
+      "name": "SPICS1",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 13,
+      "gpio": 26
+    },
+    {
+      "pin_number": 29,
+      "name": "VDD_SPI",
+      "pin_type": "power",
+      "side": "right",
+      "order_on_side": 13
+    },
+    {
+      "pin_number": 30,
+      "name": "SPIHD",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 12,
+      "gpio": 27
+    },
+    {
+      "pin_number": 31,
+      "name": "SPIWP",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 11,
+      "gpio": 28
+    },
+    {
+      "pin_number": 32,
+      "name": "SPICS0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 10,
+      "gpio": 29
+    },
+    {
+      "pin_number": 33,
+      "name": "SPICLK",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 30
+    },
+    {
+      "pin_number": 34,
+      "name": "SPIQ",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 31
+    },
+    {
+      "pin_number": 35,
+      "name": "SPID",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 7,
+      "gpio": 32
+    },
+    {
+      "pin_number": 36,
+      "name": "SPICLK_N",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 6,
+      "gpio": 48
+    },
+    {
+      "pin_number": 37,
+      "name": "SPICLK_P",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 47
+    },
+    {
+      "pin_number": 38,
+      "name": "GPIO33",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 33
+    },
+    {
+      "pin_number": 39,
+      "name": "GPIO34",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 3,
+      "gpio": 34
+    },
+    {
+      "pin_number": 40,
+      "name": "GPIO35",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 2,
+      "gpio": 35
+    },
+    {
+      "pin_number": 41,
+      "name": "GPIO36",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 1,
+      "gpio": 36
+    },
+    {
+      "pin_number": 42,
+      "name": "GPIO37",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 0,
+      "gpio": 37
+    },
+    {
+      "pin_number": 43,
+      "name": "GPIO38",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 13,
+      "gpio": 38
+    },
+    {
+      "pin_number": 44,
+      "name": "MTCK",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 12,
+      "gpio": 39
+    },
+    {
+      "pin_number": 45,
+      "name": "MTDO",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 11,
+      "gpio": 40
+    },
+    {
+      "pin_number": 46,
+      "name": "VDD3P3_CPU",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 10
+    },
+    {
+      "pin_number": 47,
+      "name": "MTDI",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 9,
+      "gpio": 41
+    },
+    {
+      "pin_number": 48,
+      "name": "MTMS",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 8,
+      "gpio": 42
+    },
+    {
+      "pin_number": 49,
+      "name": "U0TXD",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 7,
+      "gpio": 43
+    },
+    {
+      "pin_number": 50,
+      "name": "U0RXD",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 6,
+      "gpio": 44
+    },
+    {
+      "pin_number": 51,
+      "name": "GPIO45",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 5,
+      "gpio": 45
+    },
+    {
+      "pin_number": 52,
+      "name": "GPIO46",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 4,
+      "gpio": 46
+    },
+    {
+      "pin_number": 53,
+      "name": "XTAL_N",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 3
+    },
+    {
+      "pin_number": 54,
+      "name": "XTAL_P",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 55,
+      "name": "VDDA",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 56,
+      "name": "VDDA",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 57,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "Exposed ground pad; connect to PCB ground."
+    }
+  ],
+  "gpios": {
+    "0": {
+      "gpio": 0,
+      "name": "GPIO0",
+      "rtc_gpio": 0,
+      "strapping": {
+        "default_pull": "Pull-Up (1)",
+        "function": "Boot mode",
+        "warning": "Keep high at reset for SPI boot."
+      }
+    },
+    "1": {
+      "gpio": 1,
+      "name": "GPIO1",
+      "rtc_gpio": 1,
+      "adc_unit": 1,
+      "adc_channel": 0,
+      "touch_channel": 1
+    },
+    "2": {
+      "gpio": 2,
+      "name": "GPIO2",
+      "rtc_gpio": 2,
+      "adc_unit": 1,
+      "adc_channel": 1,
+      "touch_channel": 2
+    },
+    "3": {
+      "gpio": 3,
+      "name": "GPIO3",
+      "rtc_gpio": 3,
+      "adc_unit": 1,
+      "adc_channel": 2,
+      "touch_channel": 3,
+      "strapping": {
+        "default_pull": "Floating",
+        "function": "JTAG signal source",
+        "warning": "Set the intended level externally at reset if the strap is used."
+      }
+    },
+    "4": {
+      "gpio": 4,
+      "name": "GPIO4",
+      "rtc_gpio": 4,
+      "adc_unit": 1,
+      "adc_channel": 3,
+      "touch_channel": 4
+    },
+    "5": {
+      "gpio": 5,
+      "name": "GPIO5",
+      "rtc_gpio": 5,
+      "adc_unit": 1,
+      "adc_channel": 4,
+      "touch_channel": 5
+    },
+    "6": {
+      "gpio": 6,
+      "name": "GPIO6",
+      "rtc_gpio": 6,
+      "adc_unit": 1,
+      "adc_channel": 5,
+      "touch_channel": 6
+    },
+    "7": {
+      "gpio": 7,
+      "name": "GPIO7",
+      "rtc_gpio": 7,
+      "adc_unit": 1,
+      "adc_channel": 6,
+      "touch_channel": 7
+    },
+    "8": {
+      "gpio": 8,
+      "name": "GPIO8",
+      "rtc_gpio": 8,
+      "adc_unit": 1,
+      "adc_channel": 7,
+      "touch_channel": 8
+    },
+    "9": {
+      "gpio": 9,
+      "name": "GPIO9",
+      "rtc_gpio": 9,
+      "adc_unit": 1,
+      "adc_channel": 8,
+      "touch_channel": 9,
+      "io_mux_signals": [
+        "SPI2_HD"
+      ]
+    },
+    "10": {
+      "gpio": 10,
+      "name": "GPIO10",
+      "rtc_gpio": 10,
+      "adc_unit": 1,
+      "adc_channel": 9,
+      "touch_channel": 10,
+      "io_mux_signals": [
+        "SPI2_CS0"
+      ]
+    },
+    "11": {
+      "gpio": 11,
+      "name": "GPIO11",
+      "rtc_gpio": 11,
+      "adc_unit": 2,
+      "adc_channel": 0,
+      "touch_channel": 11,
+      "io_mux_signals": [
+        "SPI2_MOSI"
+      ]
+    },
+    "12": {
+      "gpio": 12,
+      "name": "GPIO12",
+      "rtc_gpio": 12,
+      "adc_unit": 2,
+      "adc_channel": 1,
+      "touch_channel": 12,
+      "io_mux_signals": [
+        "SPI2_CLK"
+      ]
+    },
+    "13": {
+      "gpio": 13,
+      "name": "GPIO13",
+      "rtc_gpio": 13,
+      "adc_unit": 2,
+      "adc_channel": 2,
+      "touch_channel": 13,
+      "io_mux_signals": [
+        "SPI2_MISO"
+      ]
+    },
+    "14": {
+      "gpio": 14,
+      "name": "GPIO14",
+      "rtc_gpio": 14,
+      "adc_unit": 2,
+      "adc_channel": 3,
+      "touch_channel": 14,
+      "io_mux_signals": [
+        "SPI2_WP"
+      ]
+    },
+    "15": {
+      "gpio": 15,
+      "name": "GPIO15",
+      "rtc_gpio": 15,
+      "adc_unit": 2,
+      "adc_channel": 4
+    },
+    "16": {
+      "gpio": 16,
+      "name": "GPIO16",
+      "rtc_gpio": 16,
+      "adc_unit": 2,
+      "adc_channel": 5
+    },
+    "17": {
+      "gpio": 17,
+      "name": "GPIO17",
+      "rtc_gpio": 17,
+      "adc_unit": 2,
+      "adc_channel": 6,
+      "io_mux_signals": [
+        "UART1_TX"
+      ]
+    },
+    "18": {
+      "gpio": 18,
+      "name": "GPIO18",
+      "rtc_gpio": 18,
+      "adc_unit": 2,
+      "adc_channel": 7,
+      "io_mux_signals": [
+        "UART1_RX"
+      ]
+    },
+    "19": {
+      "gpio": 19,
+      "name": "GPIO19",
+      "rtc_gpio": 19,
+      "adc_unit": 2,
+      "adc_channel": 8,
+      "io_mux_signals": [
+        "UART1_RTS",
+        "USB_DN"
+      ],
+      "usb_jtag_pin": true
+    },
+    "20": {
+      "gpio": 20,
+      "name": "GPIO20",
+      "rtc_gpio": 20,
+      "adc_unit": 2,
+      "adc_channel": 9,
+      "io_mux_signals": [
+        "UART1_CTS",
+        "USB_DP"
+      ],
+      "usb_jtag_pin": true
+    },
+    "21": {
+      "gpio": 21,
+      "name": "GPIO21",
+      "rtc_gpio": 21
+    },
+    "26": {
+      "gpio": 26,
+      "name": "GPIO26",
+      "reserved_flash": true
+    },
+    "27": {
+      "gpio": 27,
+      "name": "GPIO27",
+      "reserved_flash": true
+    },
+    "28": {
+      "gpio": 28,
+      "name": "GPIO28",
+      "reserved_flash": true
+    },
+    "29": {
+      "gpio": 29,
+      "name": "GPIO29",
+      "reserved_flash": true
+    },
+    "30": {
+      "gpio": 30,
+      "name": "GPIO30",
+      "reserved_flash": true
+    },
+    "31": {
+      "gpio": 31,
+      "name": "GPIO31",
+      "reserved_flash": true
+    },
+    "32": {
+      "gpio": 32,
+      "name": "GPIO32",
+      "reserved_flash": true
+    },
+    "33": {
+      "gpio": 33,
+      "name": "GPIO33",
+      "octal_mem_pin": true
+    },
+    "34": {
+      "gpio": 34,
+      "name": "GPIO34",
+      "octal_mem_pin": true
+    },
+    "35": {
+      "gpio": 35,
+      "name": "GPIO35",
+      "octal_mem_pin": true
+    },
+    "36": {
+      "gpio": 36,
+      "name": "GPIO36",
+      "octal_mem_pin": true
+    },
+    "37": {
+      "gpio": 37,
+      "name": "GPIO37",
+      "octal_mem_pin": true
+    },
+    "38": {
+      "gpio": 38,
+      "name": "GPIO38"
+    },
+    "39": {
+      "gpio": 39,
+      "name": "GPIO39",
+      "io_mux_signals": [
+        "JTAG_MTCK"
+      ],
+      "jtag_pad_pin": true
+    },
+    "40": {
+      "gpio": 40,
+      "name": "GPIO40",
+      "io_mux_signals": [
+        "JTAG_MTDO"
+      ],
+      "jtag_pad_pin": true
+    },
+    "41": {
+      "gpio": 41,
+      "name": "GPIO41",
+      "io_mux_signals": [
+        "JTAG_MTDI"
+      ],
+      "jtag_pad_pin": true
+    },
+    "42": {
+      "gpio": 42,
+      "name": "GPIO42",
+      "io_mux_signals": [
+        "JTAG_MTMS"
+      ],
+      "jtag_pad_pin": true
+    },
+    "43": {
+      "gpio": 43,
+      "name": "GPIO43",
+      "io_mux_signals": [
+        "UART0_TX"
+      ],
+      "uart0_default_pin": true
+    },
+    "44": {
+      "gpio": 44,
+      "name": "GPIO44",
+      "io_mux_signals": [
+        "UART0_RX"
+      ],
+      "uart0_default_pin": true
+    },
+    "45": {
+      "gpio": 45,
+      "name": "GPIO45",
+      "strapping": {
+        "default_pull": "Pull-Down (0)",
+        "function": "VDD_SPI voltage",
+        "warning": "When controlled by the strap, low selects 3.3 V and high selects 1.8 V; verify flash voltage."
+      }
+    },
+    "46": {
+      "gpio": 46,
+      "name": "GPIO46",
+      "strapping": {
+        "default_pull": "Pull-Down (0)",
+        "function": "Boot mode / ROM print",
+        "warning": "Keep low for joint download boot."
+      }
+    },
+    "47": {
+      "gpio": 47,
+      "name": "GPIO47"
+    },
+    "48": {
+      "gpio": 48,
+      "name": "GPIO48"
+    }
+  },
+  "signals": {
+    "GPIO_OUTPUT": {
+      "signal_id": "GPIO_OUTPUT",
+      "peripheral": "GPIO",
+      "category": "GPIO",
+      "role": "OUTPUT",
+      "direction": "output",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "GPIO_INPUT": {
+      "signal_id": "GPIO_INPUT",
+      "peripheral": "GPIO",
+      "category": "GPIO",
+      "role": "INPUT",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "GPIO_EXTI": {
+      "signal_id": "GPIO_EXTI",
+      "peripheral": "GPIO",
+      "category": "GPIO",
+      "role": "EXTI",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "UART0_TX": {
+      "signal_id": "UART0_TX",
+      "peripheral": "UART0",
+      "category": "UART",
+      "role": "TX",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART0_RX": {
+      "signal_id": "UART0_RX",
+      "peripheral": "UART0",
+      "category": "UART",
+      "role": "RX",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_TX": {
+      "signal_id": "UART1_TX",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "TX",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_RX": {
+      "signal_id": "UART1_RX",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "RX",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_RTS": {
+      "signal_id": "UART1_RTS",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "RTS",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_CTS": {
+      "signal_id": "UART1_CTS",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "CTS",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART2_TX": {
+      "signal_id": "UART2_TX",
+      "peripheral": "UART2",
+      "category": "UART",
+      "role": "TX",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART2_RX": {
+      "signal_id": "UART2_RX",
+      "peripheral": "UART2",
+      "category": "UART",
+      "role": "RX",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "I2C0_SDA": {
+      "signal_id": "I2C0_SDA",
+      "peripheral": "I2C0",
+      "category": "I2C",
+      "role": "SDA",
+      "direction": "bidir",
+      "idf_component": "esp_driver_i2c",
+      "matrix_routable": true
+    },
+    "I2C0_SCL": {
+      "signal_id": "I2C0_SCL",
+      "peripheral": "I2C0",
+      "category": "I2C",
+      "role": "SCL",
+      "direction": "bidir",
+      "idf_component": "esp_driver_i2c",
+      "matrix_routable": true
+    },
+    "I2C1_SDA": {
+      "signal_id": "I2C1_SDA",
+      "peripheral": "I2C1",
+      "category": "I2C",
+      "role": "SDA",
+      "direction": "bidir",
+      "idf_component": "esp_driver_i2c",
+      "matrix_routable": true
+    },
+    "I2C1_SCL": {
+      "signal_id": "I2C1_SCL",
+      "peripheral": "I2C1",
+      "category": "I2C",
+      "role": "SCL",
+      "direction": "bidir",
+      "idf_component": "esp_driver_i2c",
+      "matrix_routable": true
+    },
+    "SPI2_CLK": {
+      "signal_id": "SPI2_CLK",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "CLK",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_MOSI": {
+      "signal_id": "SPI2_MOSI",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "MOSI",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_MISO": {
+      "signal_id": "SPI2_MISO",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "MISO",
+      "direction": "input",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_CS0": {
+      "signal_id": "SPI2_CS0",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "CS0",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_WP": {
+      "signal_id": "SPI2_WP",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "WP",
+      "direction": "bidir",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_HD": {
+      "signal_id": "SPI2_HD",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "HD",
+      "direction": "bidir",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI3_CLK": {
+      "signal_id": "SPI3_CLK",
+      "peripheral": "SPI3",
+      "category": "SPI",
+      "role": "CLK",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI3_MOSI": {
+      "signal_id": "SPI3_MOSI",
+      "peripheral": "SPI3",
+      "category": "SPI",
+      "role": "MOSI",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI3_MISO": {
+      "signal_id": "SPI3_MISO",
+      "peripheral": "SPI3",
+      "category": "SPI",
+      "role": "MISO",
+      "direction": "input",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI3_CS0": {
+      "signal_id": "SPI3_CS0",
+      "peripheral": "SPI3",
+      "category": "SPI",
+      "role": "CS0",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "LEDC_CH0": {
+      "signal_id": "LEDC_CH0",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH0",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH1": {
+      "signal_id": "LEDC_CH1",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH1",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH2": {
+      "signal_id": "LEDC_CH2",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH2",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH3": {
+      "signal_id": "LEDC_CH3",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH3",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH4": {
+      "signal_id": "LEDC_CH4",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH4",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH5": {
+      "signal_id": "LEDC_CH5",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH5",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH6": {
+      "signal_id": "LEDC_CH6",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH6",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH7": {
+      "signal_id": "LEDC_CH7",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH7",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "ADC1_CH0": {
+      "signal_id": "ADC1_CH0",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH0",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH1": {
+      "signal_id": "ADC1_CH1",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH1",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH2": {
+      "signal_id": "ADC1_CH2",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH2",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH3": {
+      "signal_id": "ADC1_CH3",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH3",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH4": {
+      "signal_id": "ADC1_CH4",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH4",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH5": {
+      "signal_id": "ADC1_CH5",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH5",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH6": {
+      "signal_id": "ADC1_CH6",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH6",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH7": {
+      "signal_id": "ADC1_CH7",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH7",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH8": {
+      "signal_id": "ADC1_CH8",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH8",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH9": {
+      "signal_id": "ADC1_CH9",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH9",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH0": {
+      "signal_id": "ADC2_CH0",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH0",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH1": {
+      "signal_id": "ADC2_CH1",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH1",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH2": {
+      "signal_id": "ADC2_CH2",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH2",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH3": {
+      "signal_id": "ADC2_CH3",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH3",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH4": {
+      "signal_id": "ADC2_CH4",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH4",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH5": {
+      "signal_id": "ADC2_CH5",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH5",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH6": {
+      "signal_id": "ADC2_CH6",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH6",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH7": {
+      "signal_id": "ADC2_CH7",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH7",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH8": {
+      "signal_id": "ADC2_CH8",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH8",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC2_CH9": {
+      "signal_id": "ADC2_CH9",
+      "peripheral": "ADC2",
+      "category": "ADC",
+      "role": "CH9",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "TOUCH1": {
+      "signal_id": "TOUCH1",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH1",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH2": {
+      "signal_id": "TOUCH2",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH2",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH3": {
+      "signal_id": "TOUCH3",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH3",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH4": {
+      "signal_id": "TOUCH4",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH4",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH5": {
+      "signal_id": "TOUCH5",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH5",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH6": {
+      "signal_id": "TOUCH6",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH6",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH7": {
+      "signal_id": "TOUCH7",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH7",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH8": {
+      "signal_id": "TOUCH8",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH8",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH9": {
+      "signal_id": "TOUCH9",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH9",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH10": {
+      "signal_id": "TOUCH10",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH10",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH11": {
+      "signal_id": "TOUCH11",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH11",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH12": {
+      "signal_id": "TOUCH12",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH12",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH13": {
+      "signal_id": "TOUCH13",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH13",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "TOUCH14": {
+      "signal_id": "TOUCH14",
+      "peripheral": "TOUCH",
+      "category": "Touch",
+      "role": "CH14",
+      "direction": "analog",
+      "idf_component": "esp_driver_touch_sens",
+      "matrix_routable": false
+    },
+    "USB_DN": {
+      "signal_id": "USB_DN",
+      "peripheral": "USB_SERIAL_JTAG",
+      "category": "System",
+      "role": "DN",
+      "direction": "bidir",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "matrix_routable": false
+    },
+    "USB_DP": {
+      "signal_id": "USB_DP",
+      "peripheral": "USB_SERIAL_JTAG",
+      "category": "System",
+      "role": "DP",
+      "direction": "bidir",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "matrix_routable": false
+    },
+    "JTAG_MTCK": {
+      "signal_id": "JTAG_MTCK",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTCK",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "JTAG_MTDO": {
+      "signal_id": "JTAG_MTDO",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTDO",
+      "direction": "output",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "JTAG_MTDI": {
+      "signal_id": "JTAG_MTDI",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTDI",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "JTAG_MTMS": {
+      "signal_id": "JTAG_MTMS",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTMS",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "RMT_CH0": {
+      "signal_id": "RMT_CH0",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH0",
+      "direction": "bidir",
+      "idf_component": "esp_driver_rmt",
+      "matrix_routable": true
+    },
+    "RMT_CH1": {
+      "signal_id": "RMT_CH1",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH1",
+      "direction": "bidir",
+      "idf_component": "esp_driver_rmt",
+      "matrix_routable": true
+    },
+    "RMT_CH2": {
+      "signal_id": "RMT_CH2",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH2",
+      "direction": "bidir",
+      "idf_component": "esp_driver_rmt",
+      "matrix_routable": true
+    },
+    "RMT_CH3": {
+      "signal_id": "RMT_CH3",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH3",
+      "direction": "bidir",
+      "idf_component": "esp_driver_rmt",
+      "matrix_routable": true
+    },
+    "I2S0_BCLK": {
+      "signal_id": "I2S0_BCLK",
+      "peripheral": "I2S0",
+      "category": "Connectivity",
+      "role": "BCLK",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S0_WS": {
+      "signal_id": "I2S0_WS",
+      "peripheral": "I2S0",
+      "category": "Connectivity",
+      "role": "WS",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S0_DOUT": {
+      "signal_id": "I2S0_DOUT",
+      "peripheral": "I2S0",
+      "category": "Connectivity",
+      "role": "DOUT",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S0_DIN": {
+      "signal_id": "I2S0_DIN",
+      "peripheral": "I2S0",
+      "category": "Connectivity",
+      "role": "DIN",
+      "direction": "input",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S0_MCLK": {
+      "signal_id": "I2S0_MCLK",
+      "peripheral": "I2S0",
+      "category": "Connectivity",
+      "role": "MCLK",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S1_BCLK": {
+      "signal_id": "I2S1_BCLK",
+      "peripheral": "I2S1",
+      "category": "Connectivity",
+      "role": "BCLK",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S1_WS": {
+      "signal_id": "I2S1_WS",
+      "peripheral": "I2S1",
+      "category": "Connectivity",
+      "role": "WS",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S1_DOUT": {
+      "signal_id": "I2S1_DOUT",
+      "peripheral": "I2S1",
+      "category": "Connectivity",
+      "role": "DOUT",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S1_DIN": {
+      "signal_id": "I2S1_DIN",
+      "peripheral": "I2S1",
+      "category": "Connectivity",
+      "role": "DIN",
+      "direction": "input",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "I2S1_MCLK": {
+      "signal_id": "I2S1_MCLK",
+      "peripheral": "I2S1",
+      "category": "Connectivity",
+      "role": "MCLK",
+      "direction": "output",
+      "idf_component": "esp_driver_i2s",
+      "matrix_routable": true
+    },
+    "TWAI0_TX": {
+      "signal_id": "TWAI0_TX",
+      "peripheral": "TWAI0",
+      "category": "Connectivity",
+      "role": "TX",
+      "direction": "output",
+      "idf_component": "esp_driver_twai",
+      "matrix_routable": true
+    },
+    "TWAI0_RX": {
+      "signal_id": "TWAI0_RX",
+      "peripheral": "TWAI0",
+      "category": "Connectivity",
+      "role": "RX",
+      "direction": "input",
+      "idf_component": "esp_driver_twai",
+      "matrix_routable": true
+    },
+    "PCNT0_A": {
+      "signal_id": "PCNT0_A",
+      "peripheral": "PCNT0",
+      "category": "Timers & PWM",
+      "role": "A",
+      "direction": "input",
+      "idf_component": "esp_driver_pcnt",
+      "matrix_routable": true
+    },
+    "PCNT0_B": {
+      "signal_id": "PCNT0_B",
+      "peripheral": "PCNT0",
+      "category": "Timers & PWM",
+      "role": "B",
+      "direction": "input",
+      "idf_component": "esp_driver_pcnt",
+      "matrix_routable": true
+    },
+    "PCNT1_A": {
+      "signal_id": "PCNT1_A",
+      "peripheral": "PCNT1",
+      "category": "Timers & PWM",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT1_B": {
+      "signal_id": "PCNT1_B",
+      "peripheral": "PCNT1",
+      "category": "Timers & PWM",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT2_A": {
+      "signal_id": "PCNT2_A",
+      "peripheral": "PCNT2",
+      "category": "Timers & PWM",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT2_B": {
+      "signal_id": "PCNT2_B",
+      "peripheral": "PCNT2",
+      "category": "Timers & PWM",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT3_A": {
+      "signal_id": "PCNT3_A",
+      "peripheral": "PCNT3",
+      "category": "Timers & PWM",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT3_B": {
+      "signal_id": "PCNT3_B",
+      "peripheral": "PCNT3",
+      "category": "Timers & PWM",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "RMT_CH4": {
+      "signal_id": "RMT_CH4",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH4",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "RMT_CH5": {
+      "signal_id": "RMT_CH5",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH5",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "RMT_CH6": {
+      "signal_id": "RMT_CH6",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH6",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "RMT_CH7": {
+      "signal_id": "RMT_CH7",
+      "peripheral": "RMT",
+      "category": "Timers & PWM",
+      "role": "CH7",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "MCPWM0_OUTA": {
+      "signal_id": "MCPWM0_OUTA",
+      "peripheral": "MCPWM0",
+      "category": "Timers & PWM",
+      "role": "OUTA",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_mcpwm"
+    },
+    "MCPWM0_OUTB": {
+      "signal_id": "MCPWM0_OUTB",
+      "peripheral": "MCPWM0",
+      "category": "Timers & PWM",
+      "role": "OUTB",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_mcpwm"
+    },
+    "MCPWM1_OUTA": {
+      "signal_id": "MCPWM1_OUTA",
+      "peripheral": "MCPWM1",
+      "category": "Timers & PWM",
+      "role": "OUTA",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_mcpwm"
+    },
+    "MCPWM1_OUTB": {
+      "signal_id": "MCPWM1_OUTB",
+      "peripheral": "MCPWM1",
+      "category": "Timers & PWM",
+      "role": "OUTB",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_mcpwm"
+    },
+    "SDMMC0_CLK": {
+      "signal_id": "SDMMC0_CLK",
+      "peripheral": "SDMMC0",
+      "category": "Connectivity",
+      "role": "CLK",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_sdmmc"
+    },
+    "SDMMC0_CMD": {
+      "signal_id": "SDMMC0_CMD",
+      "peripheral": "SDMMC0",
+      "category": "Connectivity",
+      "role": "CMD",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_sdmmc"
+    },
+    "SDMMC0_D0": {
+      "signal_id": "SDMMC0_D0",
+      "peripheral": "SDMMC0",
+      "category": "Connectivity",
+      "role": "D0",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_sdmmc"
+    },
+    "SDMMC0_D1": {
+      "signal_id": "SDMMC0_D1",
+      "peripheral": "SDMMC0",
+      "category": "Connectivity",
+      "role": "D1",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_sdmmc"
+    },
+    "SDMMC0_D2": {
+      "signal_id": "SDMMC0_D2",
+      "peripheral": "SDMMC0",
+      "category": "Connectivity",
+      "role": "D2",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_sdmmc"
+    },
+    "SDMMC0_D3": {
+      "signal_id": "SDMMC0_D3",
+      "peripheral": "SDMMC0",
+      "category": "Connectivity",
+      "role": "D3",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_sdmmc"
+    }
+  }
+}

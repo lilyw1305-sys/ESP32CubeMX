@@ -1,0 +1,340 @@
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp32mx_periph.h"
+#include "esp32mx_pins.h"
+#define TRY(call) do { esp_err_t status = (call); if (status != ESP_OK) return status; } while (0)
+
+{% for declaration in declarations %}
+{{ declaration }} = NULL;
+{% endfor %}
+{% for s in sdmmc %}
+sdmmc_host_t g_sdmmc{{ s.n }}_host;
+{% endfor %}
+{% for e in emac %}
+eth_phy_config_t g_emac{{ e.n }}_phy_config;
+{% endfor %}
+/* USER CODE BEGIN PERIPH_GLOBAL */
+/* USER CODE END PERIPH_GLOBAL */
+
+{% if wifi and wifi.sta %}
+/* The default event loop serializes these station events. */
+static void esp32mx_wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+{% if wifi.config.max_retry %}
+    static unsigned retries;
+{% endif %}
+    if (id == WIFI_EVENT_STA_START) {
+        (void)esp_wifi_connect();
+{% if wifi.config.max_retry %}
+    } else if (id == WIFI_EVENT_STA_CONNECTED) {
+        retries = 0;
+    } else if (id == WIFI_EVENT_STA_DISCONNECTED && retries < {{ wifi.config.max_retry }}U) {
+        ++retries;
+        (void)esp_wifi_connect();
+{% endif %}
+    }
+}
+
+{% endif %}
+esp_err_t esp32mx_init_all(void)
+{
+    /* USER CODE BEGIN BEFORE_INIT */
+    /* USER CODE END BEFORE_INIT */
+{% for block in blocks %}
+    {
+{{ block | indent(8, true) }}
+    }
+{% endfor %}
+{% for r in rmt %}
+    {
+        /* Logical channel {{ r.n }}; the driver assigns a compatible hardware channel. */
+        rmt_{{ r.direction }}_channel_config_t cfg = {
+            .gpio_num = GPIO_NUM_{{ r.gpio }}, .clk_src = RMT_CLK_SRC_DEFAULT,
+            .resolution_hz = {{ r.config.resolution_hz }}, .mem_block_symbols = {{ r.config.mem_block_symbols }},
+{% if r.direction == "tx" %}
+            .trans_queue_depth = {{ r.config.trans_queue_depth }},
+{% endif %}
+{% if r.config.with_dma %}
+            .flags.with_dma = 1,
+{% endif %}
+{% if r.config.dma_burst_size %}
+            /* Requested DMA burst {{ r.config.dma_burst_size }} bytes: not configurable by the v6.1 RMT API. */
+{% endif %}
+        };
+        TRY(rmt_new_{{ r.direction }}_channel(&cfg, &g_rmt_ch{{ r.n }}));
+        TRY(rmt_enable(g_rmt_ch{{ r.n }}));
+    }
+{% endfor %}
+{% for s in i2s %}
+    {
+        i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_{{ s.n }}, I2S_ROLE_{{ s.role }});
+        chan_cfg.dma_desc_num = {{ s.config.dma_desc_num }};
+        chan_cfg.dma_frame_num = {{ s.config.dma_frame_num }};
+        chan_cfg.auto_clear = {{ "true" if s.config.auto_clear else "false" }};
+        TRY(i2s_new_channel(&chan_cfg, {{ "&g_i2s" ~ s.n ~ "_tx" if "tx" in s.directions else "NULL" }},
+                            {{ "&g_i2s" ~ s.n ~ "_rx" if "rx" in s.directions else "NULL" }}));
+        i2s_std_config_t cfg = {
+            .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG({{ s.rate }}),
+            .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_{{ s.bits }}BIT, I2S_SLOT_MODE_{{ s.slots }}),
+            .gpio_cfg = {
+                .mclk = {{ s.mclk }}, .bclk = {{ s.bclk }}, .ws = {{ s.ws }},
+                .dout = {{ s.dout }}, .din = {{ s.din }},
+            },
+        };
+{% if s.bits == 24 %}
+        cfg.clk_cfg.mclk_multiple = I2S_MCLK_MULTIPLE_384;
+{% endif %}
+{% for direction in s.directions %}
+        TRY(i2s_channel_init_std_mode(g_i2s{{ s.n }}_{{ direction }}, &cfg));
+{% endfor %}
+{% for direction in s.directions %}
+        TRY(i2s_channel_enable(g_i2s{{ s.n }}_{{ direction }}));
+{% endfor %}
+    }
+{% endfor %}
+{% for t in twai %}
+    {
+        /* Handles and routing are independent; the driver allocates the hardware controller. */
+        twai_onchip_node_config_t cfg = {
+            .io_cfg = {
+                .tx = {{ "GPIO_NUM_" ~ t.tx if t.tx >= 0 else "GPIO_NUM_NC" }}, .rx = GPIO_NUM_{{ t.rx }},
+                .quanta_clk_out = -1, .bus_off_indicator = -1,
+            },
+            .bit_timing.bitrate = {{ t.config.bitrate }}, .tx_queue_depth = {{ t.config.tx_queue_depth }},
+{% if t.config.sp_permill %}
+            .bit_timing.sp_permill = {{ t.config.sp_permill }},
+{% endif %}
+{% if t.config.enable_fd %}
+            .data_timing.bitrate = {{ t.config.data_bitrate }},
+{% if t.config.data_sp_permill %}
+            .data_timing.sp_permill = {{ t.config.data_sp_permill }},
+{% endif %}
+{% endif %}
+            .fail_retry_cnt = -1, .flags.enable_self_test = {{ 1 if t.config.enable_self_test else 0 }},
+            .flags.enable_listen_only = {{ 1 if t.config.enable_listen_only else 0 }},
+            .flags.no_receive_rtr = {{ 1 if t.config.no_receive_rtr else 0 }},
+        };
+        TRY(twai_new_node_onchip(&cfg, &g_twai{{ t.n }}_node));
+        TRY(twai_node_enable(g_twai{{ t.n }}_node));
+    }
+{% endfor %}
+{% for p in pcnt %}
+    {
+        pcnt_unit_config_t unit_cfg = {.group_id = {{ p.n // 4 if idf_target == "esp32s31" else 0 }}, .low_limit = {{ p.config.low_limit }}, .high_limit = {{ p.config.high_limit }}};
+        TRY(pcnt_new_unit(&unit_cfg, &g_pcnt{{ p.n }}_unit));
+{% if p.config.glitch_filter_ns %}
+        pcnt_glitch_filter_config_t filter_cfg = {.max_glitch_ns = {{ p.config.glitch_filter_ns }}};
+        TRY(pcnt_unit_set_glitch_filter(g_pcnt{{ p.n }}_unit, &filter_cfg));
+{% endif %}
+        pcnt_chan_config_t chan_a = {.edge_gpio_num = {{ p.a }}, .level_gpio_num = {{ p.b }}};
+        TRY(pcnt_new_channel(g_pcnt{{ p.n }}_unit, &chan_a, &g_pcnt{{ p.n }}_a));
+{% if p.b >= 0 %}
+        /* A and B connected: four counts per quadrature cycle. */
+        pcnt_chan_config_t chan_b = {.edge_gpio_num = {{ p.b }}, .level_gpio_num = {{ p.a }}};
+        TRY(pcnt_new_channel(g_pcnt{{ p.n }}_unit, &chan_b, &g_pcnt{{ p.n }}_b));
+        TRY(pcnt_channel_set_edge_action(g_pcnt{{ p.n }}_a, PCNT_CHANNEL_EDGE_ACTION_DECREASE, PCNT_CHANNEL_EDGE_ACTION_INCREASE));
+        TRY(pcnt_channel_set_level_action(g_pcnt{{ p.n }}_a, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));
+        TRY(pcnt_channel_set_edge_action(g_pcnt{{ p.n }}_b, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_DECREASE));
+        TRY(pcnt_channel_set_level_action(g_pcnt{{ p.n }}_b, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));
+{% else %}
+        /* Only A connected: count rising edges. */
+        TRY(pcnt_channel_set_edge_action(g_pcnt{{ p.n }}_a, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_HOLD));
+{% endif %}
+        TRY(pcnt_unit_enable(g_pcnt{{ p.n }}_unit));
+        TRY(pcnt_unit_clear_count(g_pcnt{{ p.n }}_unit));
+        TRY(pcnt_unit_start(g_pcnt{{ p.n }}_unit));
+    }
+{% endfor %}
+{% if adc_dma %}
+    {
+{% set first = adc_dma[0] %}
+        /* ADC units share one digital conversion controller and DMA stream. */
+        adc_digi_pattern_config_t pattern[] = {
+{% for a in adc_dma %}
+{% for i in a.indices %}
+            {.atten = {{ a.atten }}, .channel = ADC_CHANNEL_{{ i }}, .unit = ADC_UNIT_{{ a.n }}, .bit_width = SOC_ADC_DIGI_MAX_BITWIDTH},
+{% endfor %}
+{% endfor %}
+        };
+        adc_continuous_handle_cfg_t dma = {
+            .max_store_buf_size = {{ first.config.dma_max_store_buf_size }}, .conv_frame_size = {{ first.config.dma_conv_frame_size }},
+        };
+        adc_continuous_config_t cfg = {
+            .adc_pattern = pattern, .pattern_num = sizeof(pattern) / sizeof(pattern[0]),
+            .sample_freq_hz = {{ first.config.sample_freq_hz }},
+            .conv_mode = {{ "ADC_CONV_ALTER_UNIT" if adc_dma|length > 1 else "ADC_CONV_SINGLE_UNIT_" ~ first.n }},
+        };
+        TRY(adc_continuous_new_handle(&dma, &g_adc{{ first.n }}_dma_handle));
+        TRY(adc_continuous_config(g_adc{{ first.n }}_dma_handle, &cfg));
+        TRY(adc_continuous_start(g_adc{{ first.n }}_dma_handle));
+{% for a in adc_dma[1:] %}
+        g_adc{{ a.n }}_dma_handle = g_adc{{ first.n }}_dma_handle; /* Same stream, never free twice. */
+{% endfor %}
+    }
+{% endif %}
+{% for m in pwm %}
+    {
+        mcpwm_timer_config_t timer = {
+            .group_id = {{ m.n }}, .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT, .resolution_hz = {{ m.config.resolution_hz }},
+            .count_mode = MCPWM_TIMER_COUNT_MODE_UP, .period_ticks = {{ m.config.period_ticks }},
+        };
+        mcpwm_operator_config_t op = {.group_id = {{ m.n }}};
+        mcpwm_comparator_config_t cmp = {.flags.update_cmp_on_tez = 1};
+        TRY(mcpwm_new_timer(&timer, &g_mcpwm{{ m.n }}_timer));
+        TRY(mcpwm_new_operator(&op, &g_mcpwm{{ m.n }}_operator));
+        TRY(mcpwm_operator_connect_timer(g_mcpwm{{ m.n }}_operator, g_mcpwm{{ m.n }}_timer));
+        TRY(mcpwm_new_comparator(g_mcpwm{{ m.n }}_operator, &cmp, &g_mcpwm{{ m.n }}_compare));
+        TRY(mcpwm_comparator_set_compare_value(g_mcpwm{{ m.n }}_compare, {{ m.config.duty_ticks }}));
+        /* If both outputs are routed, each outputs the same active-high PWM, not a complementary pair. */
+{% for role, gpio in m.outputs %}
+        mcpwm_generator_config_t gen_{{ role }} = {.gen_gpio_num = GPIO_NUM_{{ gpio }}};
+        TRY(mcpwm_new_generator(g_mcpwm{{ m.n }}_operator, &gen_{{ role }}, &g_mcpwm{{ m.n }}_{{ role }}));
+        TRY(mcpwm_generator_set_action_on_timer_event(g_mcpwm{{ m.n }}_{{ role }},
+            MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH)));
+        TRY(mcpwm_generator_set_action_on_compare_event(g_mcpwm{{ m.n }}_{{ role }},
+            MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, g_mcpwm{{ m.n }}_compare, MCPWM_GEN_ACTION_LOW)));
+{% if m.config.duty_ticks in (0, m.config.period_ticks) %}
+        /* Constant endpoint; release force (level -1) before changing to a timed duty. */
+        TRY(mcpwm_generator_set_force_level(g_mcpwm{{ m.n }}_{{ role }}, {{ 1 if m.config.duty_ticks else 0 }}, true));
+{% endif %}
+{% endfor %}
+        TRY(mcpwm_timer_enable(g_mcpwm{{ m.n }}_timer));
+        TRY(mcpwm_timer_start_stop(g_mcpwm{{ m.n }}_timer, MCPWM_TIMER_START_NO_STOP));
+    }
+{% endfor %}
+{% for s in sdmmc %}
+    {
+        sdmmc_host_t host = SDMMC_HOST_DEFAULT();
+        host.slot = SDMMC_HOST_SLOT_1;
+        host.max_freq_khz = {{ s.config.max_freq_khz }};
+        sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
+        slot.width = {{ s.config.bus_width }};
+{% for k in ["CLK", "CMD", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"] %}
+        slot.{{ k|lower }} = {{ "GPIO_NUM_" ~ s.io[k] if k in s.io else "GPIO_NUM_NC" }};
+{% endfor %}
+        /* Hardware DMA. Suggested app transfer buffer: {{ s.config.dma_buffer_size }} DMA-capable bytes.
+           Supply board pull-ups and initialize the card with this host before transfers. */
+        TRY(sdmmc_host_init());
+        TRY(sdmmc_host_init_slot(host.slot, &slot));
+        g_sdmmc{{ s.n }}_host = host; /* Retains the negotiation frequency limit for sdmmc_card_init. */
+    }
+{% endfor %}
+{% for p in parlio %}
+    {
+        parlio_{{ p.direction }}_unit_config_t cfg = {
+            .data_width = {{ p.config.data_width }}, .trans_queue_depth = {{ p.config.trans_queue_depth }},
+            .dma_burst_size = {{ p.config.dma_burst_size }}, .valid_gpio_num = -1,
+            .data_gpio_nums = { {{ p.data|join(", ") }} },
+{% if p.direction == "tx" %}
+            .clk_src = PARLIO_CLK_SRC_DEFAULT, .clk_out_gpio_num = {{ p.clk }}, .clk_in_gpio_num = -1,
+            .output_clk_freq_hz = {{ p.config.clk_hz }}, .max_transfer_size = {{ p.config.max_transfer_size }},
+        };
+        TRY(parlio_new_tx_unit(&cfg, &g_parlio{{ p.n }}_tx));
+        TRY(parlio_tx_unit_enable(g_parlio{{ p.n }}_tx));
+{% else %}
+            .clk_src = PARLIO_CLK_SRC_EXTERNAL, .clk_in_gpio_num = {{ p.clk }}, .clk_out_gpio_num = -1,
+            .ext_clk_freq_hz = {{ p.config.clk_hz }}, .exp_clk_freq_hz = {{ p.config.clk_hz }},
+            .max_recv_size = {{ p.config.max_transfer_size }},
+        };
+        TRY(parlio_new_rx_unit(&cfg, &g_parlio{{ p.n }}_rx));
+        TRY(parlio_rx_unit_enable(g_parlio{{ p.n }}_rx, true));
+        /* Define a soft delimiter and submit receive buffers in application code. */
+{% endif %}
+    }
+{% endfor %}
+{% for d in dac %}
+    {
+        dac_oneshot_config_t cfg = {.chan_id = DAC_CHAN_{{ d.n }}};
+        TRY(dac_oneshot_new_channel(&cfg, &g_dac{{ d.n }}_handle));
+        TRY(dac_oneshot_output_voltage(g_dac{{ d.n }}_handle, {{ d.config.initial_value }}));
+    }
+{% endfor %}
+{% if dac_dma %}
+    {
+{% set dc = dac_dma[0].config %}
+        dac_continuous_config_t cfg = {
+            .chan_mask = {% for d in dac_dma %}(1U << DAC_CHAN_{{ d.n }}){{ " | " if not loop.last else "," }}{% endfor %}
+
+            .desc_num = {{ dc.dma_desc_num }}, .buf_size = {{ dc.dma_buf_size }}, .freq_hz = {{ dc.freq_hz }},
+            .clk_src = {{ "DAC_DIGI_CLK_SRC_APLL" if dc.freq_hz < 20000 else "DAC_DIGI_CLK_SRC_DEFAULT" }},
+            .chan_mode = DAC_CHANNEL_MODE_SIMUL,
+        };
+        TRY(dac_continuous_new_channels(&cfg, &g_dac_dma_handle));
+        TRY(dac_continuous_enable(g_dac_dma_handle));
+        /* Submit samples to g_dac_dma_handle to produce an analog waveform. */
+    }
+{% endif %}
+{% for e in emac %}
+    {
+#if CONFIG_ETH_USE_ESP32_EMAC
+        eth_mac_config_t mac = ETH_MAC_DEFAULT_CONFIG();
+        eth_esp32_emac_config_t cfg = ETH_ESP32_EMAC_DEFAULT_CONFIG();
+        cfg.smi_gpio.mdc_num = {{ e.io.MDC }};
+        cfg.smi_gpio.mdio_num = {{ e.io.MDIO }};
+        cfg.dma_burst_len = ETH_DMA_BURST_LEN_{{ e.config.dma_burst_len }};
+        eth_phy_config_t phy = ETH_PHY_DEFAULT_CONFIG();
+        phy.phy_addr = {{ e.config.phy_addr }};
+        phy.reset_gpio_num = -1; /* No board reset signal was specified. */
+        g_emac{{ e.n }}_phy_config = phy;
+        /* {{ e.config.phy_type }}, requested {{ e.config.speed_mbps }} Mbps; MAC setup does not set PHY link speed.
+           Check default data pins, clock and PHY/interface compatibility before installing the ETH driver. */
+        g_emac{{ e.n }}_mac = esp_eth_mac_new_esp32(&cfg, &mac);
+        if (!g_emac{{ e.n }}_mac) return ESP_FAIL;
+#else
+        return ESP_ERR_NOT_SUPPORTED; /* Enable the internal EMAC driver in menuconfig. */
+#endif
+    }
+{% endfor %}
+{% for note in skeletons %}
+    /* Configuration only, not initialized: {{ note }} */
+{% endfor %}
+{% if wifi %}
+    {
+{% if wifi.config.init_nvs %}
+        esp_err_t nvs_status = nvs_flash_init();
+        if (nvs_status == ESP_ERR_NVS_NO_FREE_PAGES || nvs_status == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+            /* Recovery erases the default NVS partition, not just Wi-Fi keys. */
+            TRY(nvs_flash_erase());
+            nvs_status = nvs_flash_init();
+        }
+        TRY(nvs_status);
+{% endif %}
+        TRY(esp_netif_init());
+        TRY(esp_event_loop_create_default());
+{% if wifi.sta %}
+        if (!esp_netif_create_default_wifi_sta()) return ESP_ERR_NO_MEM;
+{% endif %}
+{% if wifi.ap %}
+        if (!esp_netif_create_default_wifi_ap()) return ESP_ERR_NO_MEM;
+{% endif %}
+        wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+{% if not wifi.config.init_nvs %}
+        init.nvs_enable = 0;
+{% endif %}
+        TRY(esp_wifi_init(&init));
+        TRY(esp_wifi_set_storage(WIFI_STORAGE_RAM));
+        TRY(esp_wifi_set_mode(WIFI_MODE_{{ wifi.mode }}));
+{% if wifi.sta %}
+        wifi_config_t station = {.sta = {
+            .ssid = {{ wifi.ssid }}, .password = {{ wifi.password }},
+            .threshold.authmode = {{ "WIFI_AUTH_WPA2_PSK" if wifi.secured else "WIFI_AUTH_OPEN" }},
+        }};
+        TRY(esp_wifi_set_config(WIFI_IF_STA, &station));
+        TRY(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, esp32mx_wifi_event, NULL));
+{% endif %}
+{% if wifi.ap %}
+        wifi_config_t ap = {.ap = {
+            .ssid = {{ wifi.ssid }}, .ssid_len = {{ wifi.ssid_len }}, .password = {{ wifi.password }},
+            .channel = {{ wifi.config.ap_channel }}, .max_connection = {{ wifi.config.ap_max_conn }},
+            .authmode = {{ "WIFI_AUTH_WPA2_PSK" if wifi.secured else "WIFI_AUTH_OPEN" }},
+        }};
+        TRY(esp_wifi_set_config(WIFI_IF_AP, &ap));
+{% endif %}
+        TRY(esp_wifi_start());
+    }
+{% endif %}
+    /* USER CODE BEGIN AFTER_INIT */
+    /* USER CODE END AFTER_INIT */
+    return ESP_OK;
+}

@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.22)
+# USER CODE BEGIN BEFORE_PROJECT
+# USER CODE END BEFORE_PROJECT
+# This source contains target-specific GPIOs and driver instances.
+if((DEFINED IDF_TARGET AND NOT IDF_TARGET STREQUAL "{{ idf_target }}") OR
+   (DEFINED ENV{IDF_TARGET} AND NOT "$ENV{IDF_TARGET}" STREQUAL "{{ idf_target }}"))
+    message(FATAL_ERROR "Generated for {{ idf_target }}. Select this target or regenerate this project.")
+endif()
+set(IDF_TARGET "{{ idf_target }}")
+{% if idf_target == "esp32s31" %}
+# For ESP-IDF v6.1 preview targets, run: idf.py --preview build
+{% endif %}
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project({{ project_name }})
+# USER CODE BEGIN AFTER_PROJECT
+# USER CODE END AFTER_PROJECT

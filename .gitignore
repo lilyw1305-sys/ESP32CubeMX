@@ -44,3 +44,8 @@ Thumbs.db
 # Generated example outputs
 out/
 generated/
+
+# Local engineering materials and project credentials
+/docs/
+/tests/
+*.esp32mx

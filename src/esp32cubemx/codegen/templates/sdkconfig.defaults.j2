@@ -1,0 +1,28 @@
+CONFIG_IDF_TARGET="{{ idf_target }}"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_{{ sys.cpu_freq_mhz }}=y
+CONFIG_ESPTOOLPY_FLASHSIZE_{{ sys.flash_size_mb }}MB=y
+{% if psram_bus %}
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_{{ psram_bus }}=y
+{% if sys.psram_size_mb == -1 %}
+{% if idf_target in ("esp32", "esp32s3") %}
+CONFIG_SPIRAM_TYPE_AUTO=y
+{% else %}
+# ESP-IDF v6.1 detects PSRAM capacity at startup; this target has no chip-type selector.
+{% endif %}
+{% endif %}
+{% endif %}
+{% if wifi and not wifi.config.init_nvs %}
+CONFIG_ESP_WIFI_NVS_ENABLED=n
+CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=n
+{% endif %}
+{% if partitions.use_custom_table %}
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET={{ "0x%x"|format(partitions.offset_base) }}
+{% endif %}
+CONFIG_ESP_CONSOLE_{{ sys.console_channel.value | upper if sys.console_channel.value != 'uart0' else 'UART_DEFAULT' }}=y
+CONFIG_FREERTOS_HZ={{ sys.freertos_hz }}
+CONFIG_LOG_DEFAULT_LEVEL_{{ sys.log_default_level }}=y
+# USER CODE BEGIN SDKCONFIG
+# USER CODE END SDKCONFIG

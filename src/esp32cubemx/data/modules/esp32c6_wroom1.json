@@ -1,0 +1,282 @@
+{
+  "module_id": "esp32c6_wroom1",
+  "display_name": "ESP32-C6-WROOM-1",
+  "chip_id": "esp32c6",
+  "package_name": "28 引脚 + EPAD",
+  "has_pcb_antenna": true,
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "3V3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "EN",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "IO4",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 3,
+      "gpio": 4
+    },
+    {
+      "pin_number": 5,
+      "name": "IO5",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 4,
+      "gpio": 5
+    },
+    {
+      "pin_number": 6,
+      "name": "IO6",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 5,
+      "gpio": 6
+    },
+    {
+      "pin_number": 7,
+      "name": "IO7",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 6,
+      "gpio": 7
+    },
+    {
+      "pin_number": 8,
+      "name": "IO0",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 7,
+      "gpio": 0
+    },
+    {
+      "pin_number": 9,
+      "name": "IO1",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 8,
+      "gpio": 1
+    },
+    {
+      "pin_number": 10,
+      "name": "IO8",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 9,
+      "gpio": 8
+    },
+    {
+      "pin_number": 11,
+      "name": "IO10",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 10,
+      "gpio": 10
+    },
+    {
+      "pin_number": 12,
+      "name": "IO11",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 11,
+      "gpio": 11
+    },
+    {
+      "pin_number": 13,
+      "name": "IO12",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 12,
+      "gpio": 12
+    },
+    {
+      "pin_number": 14,
+      "name": "IO13",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 13,
+      "gpio": 13
+    },
+    {
+      "pin_number": 15,
+      "name": "IO9",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 13,
+      "gpio": 9
+    },
+    {
+      "pin_number": 16,
+      "name": "IO18",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 12,
+      "gpio": 18
+    },
+    {
+      "pin_number": 17,
+      "name": "IO19",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 11,
+      "gpio": 19
+    },
+    {
+      "pin_number": 18,
+      "name": "IO20",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 10,
+      "gpio": 20
+    },
+    {
+      "pin_number": 19,
+      "name": "IO21",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 21
+    },
+    {
+      "pin_number": 20,
+      "name": "IO22",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 22
+    },
+    {
+      "pin_number": 21,
+      "name": "IO23",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 7,
+      "gpio": 23
+    },
+    {
+      "pin_number": 22,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 6,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 23,
+      "name": "IO15",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 15
+    },
+    {
+      "pin_number": 24,
+      "name": "RXD0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 17
+    },
+    {
+      "pin_number": 25,
+      "name": "TXD0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 3,
+      "gpio": 16
+    },
+    {
+      "pin_number": 26,
+      "name": "IO3",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 2,
+      "gpio": 3
+    },
+    {
+      "pin_number": 27,
+      "name": "IO2",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 1,
+      "gpio": 2
+    },
+    {
+      "pin_number": 28,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "right",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 29,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "裸露接地焊盘。"
+    }
+  ],
+  "unexposed_gpios": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "variants": {
+    "N4": {
+      "variant_id": "N4",
+      "display_name": "N4 · 4 MB",
+      "flash_size_mb": 4,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "ESP32-C6-WROOM-1-N4，Quad SPI Flash，无 PSRAM。"
+    },
+    "N8": {
+      "variant_id": "N8",
+      "display_name": "N8 · 8 MB",
+      "flash_size_mb": 8,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "ESP32-C6-WROOM-1-N8，Quad SPI Flash，无 PSRAM。"
+    },
+    "N16": {
+      "variant_id": "N16",
+      "display_name": "N16 · 16 MB",
+      "flash_size_mb": 16,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "ESP32-C6-WROOM-1-N16，Quad SPI Flash，无 PSRAM。"
+    }
+  },
+  "default_variant": "N8"
+}

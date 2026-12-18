@@ -1,0 +1,571 @@
+[
+  {
+    "name": "lvgl/lvgl",
+    "namespace": "lvgl",
+    "slug": "lvgl",
+    "latest_version": "9.6.1",
+    "description": "LVGL 图形界面库：布局、控件、绘图和输入事件处理。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/lvgl/lvgl",
+    "source": "curated",
+    "recommended_for": [
+      "lcd"
+    ]
+  },
+  {
+    "name": "espressif/esp_lvgl_port",
+    "namespace": "espressif",
+    "slug": "esp_lvgl_port",
+    "latest_version": "2.9.3",
+    "description": "对接 LVGL 与 ESP-IDF 的显示、触摸和刷新任务。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lvgl_port",
+    "source": "curated",
+    "recommended_for": [
+      "lcd"
+    ]
+  },
+  {
+    "name": "jbrilha/esp_lcd_st7789",
+    "namespace": "jbrilha",
+    "slug": "esp_lcd_st7789",
+    "latest_version": "1.0.2",
+    "description": "社区维护的 ST7789 显示驱动。通常可直接用 IDF 自带的 esp_lcd ST7789 驱动，无须额外依赖。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/jbrilha/esp_lcd_st7789",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_lcd_ili9341",
+    "namespace": "espressif",
+    "slug": "esp_lcd_ili9341",
+    "latest_version": "2.1.0",
+    "description": "通过 esp_lcd 接口驱动 ILI9341 液晶面板。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_ili9341",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_lcd_sh1107",
+    "namespace": "espressif",
+    "slug": "esp_lcd_sh1107",
+    "latest_version": "1.2.0",
+    "description": "SH1107 单色 OLED 面板驱动。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_sh1107",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_lcd_touch_gt911",
+    "namespace": "espressif",
+    "slug": "esp_lcd_touch_gt911",
+    "latest_version": "1.2.2",
+    "description": "GT911 电容触摸控制器驱动，读取触点坐标。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_touch_gt911",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_lcd_touch_ft5x06",
+    "namespace": "espressif",
+    "slug": "esp_lcd_touch_ft5x06",
+    "latest_version": "1.1.1",
+    "description": "FT5x06 系列电容触摸屏驱动。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_touch_ft5x06",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_lcd_ek79007",
+    "namespace": "espressif",
+    "slug": "esp_lcd_ek79007",
+    "latest_version": "2.0.2~1",
+    "description": "用于 MIPI DSI 显示接口的 EK79007 面板驱动。",
+    "category": "显示与 UI",
+    "targets": [
+      "esp32p4"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_ek79007",
+    "source": "curated",
+    "recommended_for": [
+      "mipi_dsi"
+    ]
+  },
+  {
+    "name": "espressif/esp_lcd_gc9a01",
+    "namespace": "espressif",
+    "slug": "esp_lcd_gc9a01",
+    "latest_version": "2.0.4",
+    "description": "GC9A01 彩色液晶面板驱动，常用于圆屏。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_gc9a01",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_lcd_touch",
+    "namespace": "espressif",
+    "slug": "esp_lcd_touch",
+    "latest_version": "1.2.1",
+    "description": "各款触摸控制器共用的抽象接口，不是单独的触摸芯片驱动。",
+    "category": "显示与 UI",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_lcd_touch",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/led_strip",
+    "namespace": "espressif",
+    "slug": "led_strip",
+    "latest_version": "3.1.1",
+    "description": "驱动 WS2812 等可寻址 LED 灯带，支持 RMT 或 SPI 后端。",
+    "category": "外设与灯光",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/led_strip",
+    "source": "curated",
+    "recommended_for": [
+      "rmt"
+    ]
+  },
+  {
+    "name": "espressif/button",
+    "namespace": "espressif",
+    "slug": "button",
+    "latest_version": "4.2.3",
+    "description": "管理 GPIO、ADC 或矩阵按键，提供消抖、长按和连击事件。",
+    "category": "外设与灯光",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/button",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/knob",
+    "namespace": "espressif",
+    "slug": "knob",
+    "latest_version": "1.1.0",
+    "description": "旋转编码器事件驱动，可用于旋钮输入；组件本身采用软件计数。",
+    "category": "外设与灯光",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/knob",
+    "source": "curated",
+    "recommended_for": [
+      "pcnt"
+    ]
+  },
+  {
+    "name": "espressif/esp_tinyusb",
+    "namespace": "espressif",
+    "slug": "esp_tinyusb",
+    "latest_version": "3.0.1",
+    "description": "在具备 USB OTG 的芯片上实现 TinyUSB 设备端功能。",
+    "category": "外设与灯光",
+    "targets": [
+      "esp32s2",
+      "esp32s3",
+      "esp32p4",
+      "esp32h4",
+      "esp32s31"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp_tinyusb",
+    "source": "curated",
+    "recommended_for": [
+      "usb_otg"
+    ]
+  },
+  {
+    "name": "espressif/usb_host_hid",
+    "namespace": "espressif",
+    "slug": "usb_host_hid",
+    "latest_version": "1.2.1",
+    "description": "USB 主机侧的 HID 类驱动，用于连接键盘、鼠标等外设。",
+    "category": "外设与灯光",
+    "targets": [
+      "esp32s2",
+      "esp32s3",
+      "esp32p4",
+      "esp32h4",
+      "esp32s31",
+      "linux"
+    ],
+    "url": "https://components.espressif.com/components/espressif/usb_host_hid",
+    "source": "curated",
+    "recommended_for": [
+      "usb_host"
+    ]
+  },
+  {
+    "name": "espressif/icm42670",
+    "namespace": "espressif",
+    "slug": "icm42670",
+    "latest_version": "2.1.0~1",
+    "description": "通过 I²C 读取 ICM-42670 六轴惯性传感器的角速度与加速度。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/icm42670",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "esp-idf-lib/bmp280",
+    "namespace": "esp-idf-lib",
+    "slug": "bmp280",
+    "latest_version": "1.0.9",
+    "description": "社区 BMP280/BME280 气压、温度驱动；湿度测量仅适用于 BME280。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/esp-idf-lib/bmp280",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/sht3x",
+    "namespace": "espressif",
+    "slug": "sht3x",
+    "latest_version": "0.3.0",
+    "description": "通过 I²C 采集 SHT3x 温湿度。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/sht3x",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/aht20",
+    "namespace": "espressif",
+    "slug": "aht20",
+    "latest_version": "2.0.0",
+    "description": "读取 AHT20 数字温湿度传感器。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/aht20",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/bh1750",
+    "namespace": "espressif",
+    "slug": "bh1750",
+    "latest_version": "2.0.0",
+    "description": "读取 BH1750 环境光照度。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/bh1750",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "esp-idf-lib/pca9557",
+    "namespace": "esp-idf-lib",
+    "slug": "pca9557",
+    "latest_version": "1.0.8",
+    "description": "社区 I²C GPIO 扩展器驱动，支持 PCA9557 等型号。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/esp-idf-lib/pca9557",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/ds18b20",
+    "namespace": "espressif",
+    "slug": "ds18b20",
+    "latest_version": "0.4.0",
+    "description": "Dallas 1-Wire 总线上的 DS18B20 数字温度计驱动。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/ds18b20",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/onewire_bus",
+    "namespace": "espressif",
+    "slug": "onewire_bus",
+    "latest_version": "1.1.2",
+    "description": "Dallas 1-Wire 总线控制器，支持枚举单总线器件。",
+    "category": "传感器与扩展",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/onewire_bus",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "joltwallet/littlefs",
+    "namespace": "joltwallet",
+    "slug": "littlefs",
+    "latest_version": "1.23.4",
+    "description": "在 Flash 数据分区挂载 LittleFS，适合掉电恢复和小文件存储。",
+    "category": "存储与文件系统",
+    "targets": [],
+    "url": "https://components.espressif.com/components/joltwallet/littlefs",
+    "source": "curated",
+    "recommended_for": [
+      "littlefs"
+    ]
+  },
+  {
+    "name": "espressif/esp_wifi_remote",
+    "namespace": "espressif",
+    "slug": "esp_wifi_remote",
+    "latest_version": "1.6.5",
+    "description": "将 Wi-Fi API 转发给外部无线芯片。本库仅在 P4 的协处理器联网场景展示。",
+    "category": "网络与无线",
+    "targets": [
+      "esp32p4"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp_wifi_remote",
+    "source": "curated",
+    "recommended_for": [
+      "no_wifi"
+    ]
+  },
+  {
+    "name": "espressif/esp_hosted",
+    "namespace": "espressif",
+    "slug": "esp_hosted",
+    "latest_version": "3.1.0",
+    "description": "使用另一颗 ESP 提供无线连接。此精选项面向 P4 主控，上游组件也支持其他主控。",
+    "category": "网络与无线",
+    "targets": [
+      "esp32p4"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp_hosted",
+    "source": "curated",
+    "recommended_for": [
+      "no_wifi"
+    ]
+  },
+  {
+    "name": "espressif/iot_bridge",
+    "namespace": "espressif",
+    "slug": "iot_bridge",
+    "latest_version": "1.1.0",
+    "description": "构建联网桥接设备，为 ESP 和下游 MCU 提供网络访问。",
+    "category": "网络与无线",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/iot_bridge",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/mdns",
+    "namespace": "espressif",
+    "slug": "mdns",
+    "latest_version": "1.16.1",
+    "description": "使用 mDNS 在局域网内发布、查找设备名称和服务。",
+    "category": "网络与无线",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/mdns",
+    "source": "curated",
+    "recommended_for": [
+      "wifi"
+    ]
+  },
+  {
+    "name": "espressif/esp_websocket_client",
+    "namespace": "espressif",
+    "slug": "esp_websocket_client",
+    "latest_version": "1.9.0",
+    "description": "面向 ESP-IDF 的 WebSocket 客户端。",
+    "category": "网络与无线",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_websocket_client",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_modem",
+    "namespace": "espressif",
+    "slug": "esp_modem",
+    "latest_version": "2.1.0",
+    "description": "通过 AT 指令与蜂窝调制解调器通信，可配合 PPP 上网。",
+    "category": "网络与无线",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_modem",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp-zboss-lib",
+    "namespace": "espressif",
+    "slug": "esp-zboss-lib",
+    "latest_version": "1.6.9",
+    "description": "Zigbee SDK 1.x 配套的 ZBOSS 协议栈预编译库。此版本没有 ESP32-S31 二进制。",
+    "category": "网络与无线",
+    "targets": [
+      "esp32",
+      "esp32c3",
+      "esp32c5",
+      "esp32c6",
+      "esp32h2",
+      "esp32s2",
+      "esp32s3"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp-zboss-lib",
+    "source": "curated",
+    "recommended_for": [
+      "ieee802154"
+    ]
+  },
+  {
+    "name": "espressif/esp-zigbee-lib",
+    "namespace": "espressif",
+    "slug": "esp-zigbee-lib",
+    "latest_version": "2.1.1",
+    "description": "Zigbee SDK 2.x 组件，提供 ESP32-S31 二进制；不要与旧版 ZBOSS 1.x 栈混用。",
+    "category": "网络与无线",
+    "targets": [
+      "esp32",
+      "esp32c3",
+      "esp32c5",
+      "esp32c6",
+      "esp32h2",
+      "esp32h21",
+      "esp32h4",
+      "esp32p4",
+      "esp32s2",
+      "esp32s3",
+      "esp32s31"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp-zigbee-lib",
+    "source": "curated",
+    "recommended_for": [
+      "ieee802154_s31"
+    ]
+  },
+  {
+    "name": "espressif/w5500",
+    "namespace": "espressif",
+    "slug": "w5500",
+    "latest_version": "2.0.1",
+    "description": "使用 SPI 接入 WIZnet W5500 有线以太网控制器，提供 MAC 和 PHY 驱动。",
+    "category": "网络与无线",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/w5500",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp_codec_dev",
+    "namespace": "espressif",
+    "slug": "esp_codec_dev",
+    "latest_version": "1.6.2",
+    "description": "音频编解码设备抽象，连接 I²S 数据通道与外部 Codec。",
+    "category": "音频与多媒体",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp_codec_dev",
+    "source": "curated",
+    "recommended_for": [
+      "i2s"
+    ]
+  },
+  {
+    "name": "espressif/esp_new_jpeg",
+    "namespace": "espressif",
+    "slug": "esp_new_jpeg",
+    "latest_version": "1.0.2",
+    "description": "Espressif 的 JPEG 图像编码器和解码器。",
+    "category": "音频与多媒体",
+    "targets": [
+      "esp32",
+      "esp32s2",
+      "esp32s3",
+      "esp32s31",
+      "esp32p4",
+      "esp32c2",
+      "esp32c3",
+      "esp32c5",
+      "esp32c6",
+      "esp32c61",
+      "esp32h4"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp_new_jpeg",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp-sr",
+    "namespace": "espressif",
+    "slug": "esp-sr",
+    "latest_version": "2.6.2",
+    "description": "语音前端、唤醒词及语音识别算法；可用功能随芯片和模型不同。",
+    "category": "音频与多媒体",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp-sr",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp-dsp",
+    "namespace": "espressif",
+    "slug": "esp-dsp",
+    "latest_version": "1.8.2",
+    "description": "数字信号处理库，包含滤波、FFT 和矩阵等运算。",
+    "category": "计算与工具",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/esp-dsp",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/esp-dl",
+    "namespace": "espressif",
+    "slug": "esp-dl",
+    "latest_version": "3.3.17",
+    "description": "面向 ESP 芯片的神经网络推理框架。",
+    "category": "计算与工具",
+    "targets": [
+      "esp32",
+      "esp32c2",
+      "esp32c3",
+      "esp32c5",
+      "esp32c6",
+      "esp32p4",
+      "esp32s2",
+      "esp32s3",
+      "esp32s31"
+    ],
+    "url": "https://components.espressif.com/components/espressif/esp-dl",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/cjson",
+    "namespace": "espressif",
+    "slug": "cjson",
+    "latest_version": "1.7.19~2",
+    "description": "用 C 解析并生成 JSON 数据。",
+    "category": "计算与工具",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/cjson",
+    "source": "curated",
+    "recommended_for": []
+  },
+  {
+    "name": "espressif/cmake_utilities",
+    "namespace": "espressif",
+    "slug": "cmake_utilities",
+    "latest_version": "1.4.1",
+    "description": "可复用的 CMake 工具函数，用于 ESP-IDF 组件构建。",
+    "category": "计算与工具",
+    "targets": [],
+    "url": "https://components.espressif.com/components/espressif/cmake_utilities",
+    "source": "curated",
+    "recommended_for": []
+  }
+]

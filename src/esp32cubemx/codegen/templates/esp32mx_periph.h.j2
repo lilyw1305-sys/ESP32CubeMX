@@ -1,0 +1,17 @@
+#pragma once
+#include "esp_err.h"
+{% for header in headers %}
+#include "{{ header }}"
+{% endfor %}
+{% for declaration in declarations %}
+extern {{ declaration }};
+{% endfor %}
+{% for s in sdmmc %}
+extern sdmmc_host_t g_sdmmc{{ s.n }}_host;
+{% endfor %}
+{% for e in emac %}
+extern eth_phy_config_t g_emac{{ e.n }}_phy_config;
+{% endfor %}
+/* USER CODE BEGIN PERIPH_HEADER */
+/* USER CODE END PERIPH_HEADER */
+esp_err_t esp32mx_init_all(void);

@@ -1,0 +1,15 @@
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp32mx_periph.h"
+
+/* USER CODE BEGIN INCLUDES */
+/* USER CODE END INCLUDES */
+
+void app_main(void)
+{
+    /* USER CODE BEGIN BEFORE_INIT */
+    /* USER CODE END BEFORE_INIT */
+    ESP_ERROR_CHECK(esp32mx_init_all());
+    /* USER CODE BEGIN AFTER_INIT */
+    /* USER CODE END AFTER_INIT */
+}

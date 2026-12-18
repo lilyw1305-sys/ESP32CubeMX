@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esp32cubemx"
+version = "0.1.0"
+description = "STM32CubeMX-like graphical pinout, GPIO Matrix, DRC, and ESP-IDF v6.1 code generator for ESP32 series"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.10.0",
+    "pydantic>=2.10.0",
+    "Jinja2>=3.1.0",
+]
+
+[project.gui-scripts]
+esp32cubemx = "esp32cubemx.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+esp32cubemx = [
+    "assets/*",
+    "data/chips/*.json",
+    "data/modules/*.json",
+    "data/registry/*.json",
+    "codegen/templates/*.j2",
+]

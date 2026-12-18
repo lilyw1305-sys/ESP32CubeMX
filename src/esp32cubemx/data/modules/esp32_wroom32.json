@@ -1,0 +1,362 @@
+{
+  "module_id": "esp32_wroom32",
+  "display_name": "ESP32-WROOM-32",
+  "chip_id": "esp32",
+  "package_name": "38 引脚 + EPAD",
+  "has_pcb_antenna": true,
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "3V3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "EN",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "SENSOR_VP",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 3,
+      "gpio": 36
+    },
+    {
+      "pin_number": 5,
+      "name": "SENSOR_VN",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 4,
+      "gpio": 39
+    },
+    {
+      "pin_number": 6,
+      "name": "IO34",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 5,
+      "gpio": 34
+    },
+    {
+      "pin_number": 7,
+      "name": "IO35",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 6,
+      "gpio": 35
+    },
+    {
+      "pin_number": 8,
+      "name": "IO32",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 7,
+      "gpio": 32
+    },
+    {
+      "pin_number": 9,
+      "name": "IO33",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 8,
+      "gpio": 33
+    },
+    {
+      "pin_number": 10,
+      "name": "IO25",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 9,
+      "gpio": 25
+    },
+    {
+      "pin_number": 11,
+      "name": "IO26",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 10,
+      "gpio": 26
+    },
+    {
+      "pin_number": 12,
+      "name": "IO27",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 11,
+      "gpio": 27
+    },
+    {
+      "pin_number": 13,
+      "name": "IO14",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 12,
+      "gpio": 14
+    },
+    {
+      "pin_number": 14,
+      "name": "IO12",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 13,
+      "gpio": 12
+    },
+    {
+      "pin_number": 15,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "bottom",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 16,
+      "name": "IO13",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 1,
+      "gpio": 13
+    },
+    {
+      "pin_number": 17,
+      "name": "SHD/SD2",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 2,
+      "gpio": 9,
+      "description": "连接模组内 SPI Flash，不可用于应用外设。"
+    },
+    {
+      "pin_number": 18,
+      "name": "SWP/SD3",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 3,
+      "gpio": 10,
+      "description": "连接模组内 SPI Flash，不可用于应用外设。"
+    },
+    {
+      "pin_number": 19,
+      "name": "SCS/CMD",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 4,
+      "gpio": 11,
+      "description": "连接模组内 SPI Flash，不可用于应用外设。"
+    },
+    {
+      "pin_number": 20,
+      "name": "SCK/CLK",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 5,
+      "gpio": 6,
+      "description": "连接模组内 SPI Flash，不可用于应用外设。"
+    },
+    {
+      "pin_number": 21,
+      "name": "SDO/SD0",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 6,
+      "gpio": 7,
+      "description": "连接模组内 SPI Flash，不可用于应用外设。"
+    },
+    {
+      "pin_number": 22,
+      "name": "SDI/SD1",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 7,
+      "gpio": 8,
+      "description": "连接模组内 SPI Flash，不可用于应用外设。"
+    },
+    {
+      "pin_number": 23,
+      "name": "IO15",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 8,
+      "gpio": 15
+    },
+    {
+      "pin_number": 24,
+      "name": "IO2",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 9,
+      "gpio": 2
+    },
+    {
+      "pin_number": 25,
+      "name": "IO0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 13,
+      "gpio": 0
+    },
+    {
+      "pin_number": 26,
+      "name": "IO4",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 12,
+      "gpio": 4
+    },
+    {
+      "pin_number": 27,
+      "name": "IO16",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 11,
+      "gpio": 16
+    },
+    {
+      "pin_number": 28,
+      "name": "IO17",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 10,
+      "gpio": 17
+    },
+    {
+      "pin_number": 29,
+      "name": "IO5",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 5
+    },
+    {
+      "pin_number": 30,
+      "name": "IO18",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 18
+    },
+    {
+      "pin_number": 31,
+      "name": "IO19",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 7,
+      "gpio": 19
+    },
+    {
+      "pin_number": 32,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 6,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 33,
+      "name": "IO21",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 21
+    },
+    {
+      "pin_number": 34,
+      "name": "RXD0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 3
+    },
+    {
+      "pin_number": 35,
+      "name": "TXD0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 3,
+      "gpio": 1
+    },
+    {
+      "pin_number": 36,
+      "name": "IO22",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 2,
+      "gpio": 22
+    },
+    {
+      "pin_number": 37,
+      "name": "IO23",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 1,
+      "gpio": 23
+    },
+    {
+      "pin_number": 38,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "right",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 39,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "裸露接地焊盘。"
+    }
+  ],
+  "unexposed_gpios": [
+    37,
+    38
+  ],
+  "variants": {
+    "4MB": {
+      "variant_id": "4MB",
+      "display_name": "4 MB（原厂标准）",
+      "flash_size_mb": 4,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "原版 ESP32-WROOM-32 的官方配置；4 MB Quad SPI Flash，无 PSRAM。乐鑫标记为不推荐用于新设计（NRND）。"
+    },
+    "8MB": {
+      "variant_id": "8MB",
+      "display_name": "8 MB（自定义，非原厂型号）",
+      "flash_size_mb": 8,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "仅供已核实实际 Flash 容量的定制兼容硬件；不是原版 ESP32-WROOM-32 的官方订货型号，不能用于原厂 4 MB 模组。"
+    },
+    "16MB": {
+      "variant_id": "16MB",
+      "display_name": "16 MB（自定义，非原厂型号）",
+      "flash_size_mb": 16,
+      "flash_mode": "qio",
+      "psram_size_mb": 0,
+      "psram_mode": "none",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "仅供已核实实际 Flash 容量的定制兼容硬件；不是原版 ESP32-WROOM-32 的官方订货型号，不能用于原厂 4 MB 模组。"
+    }
+  },
+  "default_variant": "4MB"
+}

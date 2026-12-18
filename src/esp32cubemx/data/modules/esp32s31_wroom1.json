@@ -1,0 +1,578 @@
+{
+  "module_id": "esp32s31_wroom1",
+  "display_name": "ESP32-S31-WROOM-1 (Preview)",
+  "chip_id": "esp32s31",
+  "package_name": "WROOM-1 (40 edge + 21 underside pads)",
+  "has_pcb_antenna": true,
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "3V3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "EN",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "IO2",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 3,
+      "gpio": 2
+    },
+    {
+      "pin_number": 5,
+      "name": "IO3",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 4,
+      "gpio": 3
+    },
+    {
+      "pin_number": 6,
+      "name": "IO4",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 5,
+      "gpio": 4
+    },
+    {
+      "pin_number": 7,
+      "name": "IO5",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 6,
+      "gpio": 5
+    },
+    {
+      "pin_number": 8,
+      "name": "IO0",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 7,
+      "gpio": 0
+    },
+    {
+      "pin_number": 9,
+      "name": "IO1",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 8,
+      "gpio": 1
+    },
+    {
+      "pin_number": 10,
+      "name": "IO6",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 9,
+      "gpio": 6
+    },
+    {
+      "pin_number": 11,
+      "name": "IO7",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 10,
+      "gpio": 7
+    },
+    {
+      "pin_number": 12,
+      "name": "IO35",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 11,
+      "gpio": 35
+    },
+    {
+      "pin_number": 13,
+      "name": "IO33",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 12,
+      "gpio": 33
+    },
+    {
+      "pin_number": 14,
+      "name": "IO34",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 13,
+      "gpio": 34
+    },
+    {
+      "pin_number": 15,
+      "name": "IO20",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 0,
+      "gpio": 20
+    },
+    {
+      "pin_number": 16,
+      "name": "IO21",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 1,
+      "gpio": 21
+    },
+    {
+      "pin_number": 17,
+      "name": "IO22",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 2,
+      "gpio": 22
+    },
+    {
+      "pin_number": 18,
+      "name": "IO23",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 3,
+      "gpio": 23
+    },
+    {
+      "pin_number": 19,
+      "name": "IO24",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 4,
+      "gpio": 24
+    },
+    {
+      "pin_number": 20,
+      "name": "IO25",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 5,
+      "gpio": 25
+    },
+    {
+      "pin_number": 21,
+      "name": "IO36",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 6,
+      "gpio": 36,
+      "description": "模组内部上拉 GPIO36，使片外 Flash 使用 3.3 V。"
+    },
+    {
+      "pin_number": 22,
+      "name": "IO37",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 7,
+      "gpio": 37
+    },
+    {
+      "pin_number": 23,
+      "name": "IO38",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 8,
+      "gpio": 38
+    },
+    {
+      "pin_number": 24,
+      "name": "IO39",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 9,
+      "gpio": 39
+    },
+    {
+      "pin_number": 25,
+      "name": "IO40",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 10,
+      "gpio": 40
+    },
+    {
+      "pin_number": 26,
+      "name": "IO60",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 11,
+      "gpio": 60
+    },
+    {
+      "pin_number": 27,
+      "name": "IO61",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 13,
+      "gpio": 61
+    },
+    {
+      "pin_number": 28,
+      "name": "IO42",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 12,
+      "gpio": 42
+    },
+    {
+      "pin_number": 29,
+      "name": "IO43",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 11,
+      "gpio": 43
+    },
+    {
+      "pin_number": 30,
+      "name": "IO44",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 10,
+      "gpio": 44
+    },
+    {
+      "pin_number": 31,
+      "name": "IO45",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 45
+    },
+    {
+      "pin_number": 32,
+      "name": "IO46",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 46
+    },
+    {
+      "pin_number": 33,
+      "name": "IO47",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 7,
+      "gpio": 47
+    },
+    {
+      "pin_number": 34,
+      "name": "IO54",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 6,
+      "gpio": 54
+    },
+    {
+      "pin_number": 35,
+      "name": "IO55",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 55
+    },
+    {
+      "pin_number": 36,
+      "name": "RX0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 59
+    },
+    {
+      "pin_number": 37,
+      "name": "TX0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 3,
+      "gpio": 58
+    },
+    {
+      "pin_number": 38,
+      "name": "IO56",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 2,
+      "gpio": 56
+    },
+    {
+      "pin_number": 39,
+      "name": "IO57",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 1,
+      "gpio": 57
+    },
+    {
+      "pin_number": 40,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "right",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 41,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "底面中央接地焊盘；图中的分块接地铜同属 41 号，不是 61 号。"
+    },
+    {
+      "pin_number": 42,
+      "name": "IO8",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 1,
+      "gpio": 8,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 43,
+      "name": "IO9",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 2,
+      "gpio": 9,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 44,
+      "name": "IO10",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 3,
+      "gpio": 10,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 45,
+      "name": "IO11",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 4,
+      "gpio": 11,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 46,
+      "name": "IO12",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 5,
+      "gpio": 12,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 47,
+      "name": "IO13",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 6,
+      "gpio": 13,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 48,
+      "name": "IO14",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 7,
+      "gpio": 14,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 49,
+      "name": "IO15",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 8,
+      "gpio": 15,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 50,
+      "name": "IO16",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 9,
+      "gpio": 16,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 51,
+      "name": "IO17",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 10,
+      "gpio": 17,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 52,
+      "name": "IO18",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 11,
+      "gpio": 18,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 53,
+      "name": "IO19",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 12,
+      "gpio": 19,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 54,
+      "name": "DM",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 13,
+      "description": "底面 LGA：高速 USB 2.0 OTG 专用线，不是全速 USB Serial/JTAG，不可分配 GPIO。"
+    },
+    {
+      "pin_number": 55,
+      "name": "DP",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 14,
+      "description": "底面 LGA：高速 USB 2.0 OTG 专用线，不是全速 USB Serial/JTAG，不可分配 GPIO。"
+    },
+    {
+      "pin_number": 56,
+      "name": "IO48",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 15,
+      "gpio": 48,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 57,
+      "name": "IO49",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 16,
+      "gpio": 49,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 58,
+      "name": "IO50",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 17,
+      "gpio": 50,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 59,
+      "name": "IO51",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 18,
+      "gpio": 51,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 60,
+      "name": "IO52",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 19,
+      "gpio": 52,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    },
+    {
+      "pin_number": 61,
+      "name": "IO53",
+      "pin_type": "gpio",
+      "side": "center",
+      "order_on_side": 20,
+      "gpio": 53,
+      "description": "底面 LGA 焊盘，非外缘半孔。"
+    }
+  ],
+  "unexposed_gpios": [
+    26,
+    27,
+    28,
+    30,
+    31,
+    32
+  ],
+  "variants": {
+    "NRV8": {
+      "variant_id": "NRV8",
+      "display_name": "ESP32-S31-WROOM-1-N16R8V",
+      "flash_size_mb": 16,
+      "flash_mode": "qio",
+      "psram_size_mb": 8,
+      "psram_mode": "octal",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "模组预览规格 v0.5。芯片 ESP32-S31NRV8 的封内 PSRAM 为 8 MB、1.8 V；模组片外 Flash 为 16 MB、3.3 V。NRV 后缀只表示芯片的 PSRAM，并不指定 Flash 容量。"
+    },
+    "N8R16V": {
+      "variant_id": "N8R16V",
+      "display_name": "ESP32-S31-WROOM-1-N8R16V",
+      "flash_size_mb": 8,
+      "flash_mode": "qio",
+      "psram_size_mb": 16,
+      "psram_mode": "octal",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "模组预览规格 v0.5。芯片 ESP32-S31NRV16 的封内 PSRAM 为 16 MB、1.8 V；模组片外 Flash 为 8 MB、3.3 V。NRV 后缀只表示芯片的 PSRAM，并不指定 Flash 容量。"
+    },
+    "NRV16": {
+      "variant_id": "NRV16",
+      "display_name": "ESP32-S31-WROOM-1-N16R16V",
+      "flash_size_mb": 16,
+      "flash_mode": "qio",
+      "psram_size_mb": 16,
+      "psram_mode": "octal",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "模组预览规格 v0.5。芯片 ESP32-S31NRV16 的封内 PSRAM 为 16 MB、1.8 V；模组片外 Flash 为 16 MB、3.3 V。NRV 后缀只表示芯片的 PSRAM，并不指定 Flash 容量。"
+    },
+    "N32R16V": {
+      "variant_id": "N32R16V",
+      "display_name": "ESP32-S31-WROOM-1-N32R16V",
+      "flash_size_mb": 32,
+      "flash_mode": "qio",
+      "psram_size_mb": 16,
+      "psram_mode": "octal",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "模组预览规格 v0.5。芯片 ESP32-S31NRV16 的封内 PSRAM 为 16 MB、1.8 V；模组片外 Flash 为 32 MB、3.3 V。NRV 后缀只表示芯片的 PSRAM，并不指定 Flash 容量。"
+    },
+    "NRV32": {
+      "variant_id": "NRV32",
+      "display_name": "ESP32-S31-WROOM-1-N16R32V",
+      "flash_size_mb": 16,
+      "flash_mode": "qio",
+      "psram_size_mb": 32,
+      "psram_mode": "octal",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [],
+      "notes": "模组预览规格 v0.5。芯片 ESP32-S31NRV32 的封内 PSRAM 为 32 MB、1.8 V；模组片外 Flash 为 16 MB、3.3 V。NRV 后缀只表示芯片的 PSRAM，并不指定 Flash 容量。"
+    }
+  },
+  "default_variant": "NRV16"
+}
