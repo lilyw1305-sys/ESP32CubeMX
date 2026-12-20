@@ -1,0 +1,1303 @@
+{
+  "chip_id": "esp32c5",
+  "display_name": "ESP32-C5",
+  "package_name": "QFN48 (6×6 mm, HR2/HR8 pinout)",
+  "idf_target": "esp32c5",
+  "arch": "riscv32",
+  "has_wifi": true,
+  "has_ble": true,
+  "has_ieee802154": true,
+  "has_psram_support": true,
+  "preliminary": false,
+  "max_cpu_freq_mhz": 240,
+  "supported_cpu_freqs_mhz": [
+    80,
+    160,
+    240
+  ],
+  "periph_caps": {
+    "dma_arch": "gdma",
+    "gdma_tx_channels": 3,
+    "gdma_rx_channels": 3,
+    "uart_instances": [
+      "UART0",
+      "UART1"
+    ],
+    "i2c_instances": [
+      "I2C0"
+    ],
+    "i2c_max_speed_hz": 400000,
+    "i3c_instances": [],
+    "spi_instances": [
+      "SPI2"
+    ],
+    "spi_max_clock_hz": 80000000,
+    "i2s_instances": [
+      "I2S0"
+    ],
+    "twai_instances": [
+      "TWAI0",
+      "TWAI1"
+    ],
+    "twai_supports_fd": true,
+    "twai_max_bitrate_hz": 1000000,
+    "twai_max_data_bitrate_hz": 5000000,
+    "ledc_channels": 6,
+    "ledc_max_duty_resolution_bits": 20,
+    "mcpwm_instances": [
+      "MCPWM0"
+    ],
+    "rmt_channels": 4,
+    "rmt_supports_dma": false,
+    "gptimer_instances": [
+      "GPTIMER0",
+      "GPTIMER1"
+    ],
+    "pcnt_units": [
+      "PCNT0",
+      "PCNT1",
+      "PCNT2",
+      "PCNT3"
+    ],
+    "adc_units": [
+      "ADC1"
+    ],
+    "adc_supports_dma": true,
+    "dac_channels": [],
+    "dac_supports_dma": false,
+    "parlio_instances": [
+      "PARLIO0"
+    ],
+    "parlio_max_data_width": 8,
+    "parlio_bitscrambler": true,
+    "sdmmc_instances": [],
+    "emac_instances": [],
+    "emac_max_speed_mbps": 0,
+    "usb_otg_instances": [],
+    "usb_otg_high_speed": false,
+    "lcd_cam_supported": false,
+    "mipi_dsi_supported": false,
+    "mipi_csi_supported": false
+  },
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "VDDA6",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "VDDA7",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "XTAL_N",
+      "pin_type": "rf",
+      "side": "left",
+      "order_on_side": 3
+    },
+    {
+      "pin_number": 5,
+      "name": "XTAL_P",
+      "pin_type": "rf",
+      "side": "left",
+      "order_on_side": 4
+    },
+    {
+      "pin_number": 6,
+      "name": "VDDA8",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 5
+    },
+    {
+      "pin_number": 7,
+      "name": "CHIP_PU",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 6
+    },
+    {
+      "pin_number": 8,
+      "name": "VDDPST1",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 7
+    },
+    {
+      "pin_number": 9,
+      "name": "XTAL_32K_P",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 8,
+      "gpio": 0
+    },
+    {
+      "pin_number": 10,
+      "name": "XTAL_32K_N",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 9,
+      "gpio": 1
+    },
+    {
+      "pin_number": 11,
+      "name": "MTMS",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 10,
+      "gpio": 2
+    },
+    {
+      "pin_number": 12,
+      "name": "MTDI",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 11,
+      "gpio": 3
+    },
+    {
+      "pin_number": 13,
+      "name": "MTCK",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 0,
+      "gpio": 4
+    },
+    {
+      "pin_number": 14,
+      "name": "MTDO",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 1,
+      "gpio": 5
+    },
+    {
+      "pin_number": 15,
+      "name": "GPIO6",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 2,
+      "gpio": 6
+    },
+    {
+      "pin_number": 16,
+      "name": "GPIO7",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 3,
+      "gpio": 7
+    },
+    {
+      "pin_number": 17,
+      "name": "GPIO8",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 4,
+      "gpio": 8
+    },
+    {
+      "pin_number": 18,
+      "name": "GPIO9",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 5,
+      "gpio": 9
+    },
+    {
+      "pin_number": 19,
+      "name": "GPIO10",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 6,
+      "gpio": 10
+    },
+    {
+      "pin_number": 20,
+      "name": "U0TXD",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 7,
+      "gpio": 11
+    },
+    {
+      "pin_number": 21,
+      "name": "U0RXD",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 8,
+      "gpio": 12
+    },
+    {
+      "pin_number": 22,
+      "name": "GPIO13",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 9,
+      "gpio": 13
+    },
+    {
+      "pin_number": 23,
+      "name": "GPIO14",
+      "pin_type": "gpio",
+      "side": "bottom",
+      "order_on_side": 10,
+      "gpio": 14
+    },
+    {
+      "pin_number": 24,
+      "name": "VDDPST2",
+      "pin_type": "power",
+      "side": "bottom",
+      "order_on_side": 11
+    },
+    {
+      "pin_number": 25,
+      "name": "SPICS1",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 11,
+      "gpio": 15,
+      "description": "HR2/HR8 为 SPICS1；片内 PSRAM 使用该片选。HF4 不带 PSRAM。"
+    },
+    {
+      "pin_number": 26,
+      "name": "SPICS0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 10,
+      "gpio": 16,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 27,
+      "name": "SPIQ",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 17,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 28,
+      "name": "SPIWP",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 18,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 29,
+      "name": "VDD_SPI",
+      "pin_type": "power",
+      "side": "right",
+      "order_on_side": 7,
+      "gpio": 19,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 30,
+      "name": "SPIHD",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 6,
+      "gpio": 20,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 31,
+      "name": "SPICLK",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 21,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 32,
+      "name": "SPID",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 22,
+      "description": "HR2/HR8 封装的 Flash 总线或电源；HF4 封装对应焊盘为 NC。"
+    },
+    {
+      "pin_number": 33,
+      "name": "GPIO23",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 3,
+      "gpio": 23
+    },
+    {
+      "pin_number": 34,
+      "name": "GPIO24",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 2,
+      "gpio": 24
+    },
+    {
+      "pin_number": 35,
+      "name": "GPIO25",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 1,
+      "gpio": 25
+    },
+    {
+      "pin_number": 36,
+      "name": "GPIO26",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 0,
+      "gpio": 26
+    },
+    {
+      "pin_number": 37,
+      "name": "GPIO27",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 11,
+      "gpio": 27
+    },
+    {
+      "pin_number": 38,
+      "name": "GPIO28",
+      "pin_type": "gpio",
+      "side": "top",
+      "order_on_side": 10,
+      "gpio": 28
+    },
+    {
+      "pin_number": 39,
+      "name": "VDDPST3",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 9
+    },
+    {
+      "pin_number": 40,
+      "name": "VDDA1",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 8
+    },
+    {
+      "pin_number": 41,
+      "name": "VDDA2",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 7
+    },
+    {
+      "pin_number": 42,
+      "name": "ANT_2G",
+      "pin_type": "rf",
+      "side": "top",
+      "order_on_side": 6
+    },
+    {
+      "pin_number": 43,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 5
+    },
+    {
+      "pin_number": 44,
+      "name": "VDDA3",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 4
+    },
+    {
+      "pin_number": 45,
+      "name": "VDDA4",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 3
+    },
+    {
+      "pin_number": 46,
+      "name": "VDDA5",
+      "pin_type": "power",
+      "side": "top",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 47,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "top",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 48,
+      "name": "ANT_5G",
+      "pin_type": "rf",
+      "side": "top",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 49,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "接地裸露焊盘。"
+    }
+  ],
+  "gpios": {
+    "0": {
+      "gpio": 0,
+      "name": "GPIO0",
+      "rtc_gpio": 0,
+      "notes": "使用外部 32.768 kHz 晶振时勿复用此脚。"
+    },
+    "1": {
+      "gpio": 1,
+      "name": "GPIO1",
+      "rtc_gpio": 1,
+      "adc_unit": 1,
+      "adc_channel": 0,
+      "notes": "使用外部 32.768 kHz 晶振时勿复用此脚。"
+    },
+    "2": {
+      "gpio": 2,
+      "name": "GPIO2",
+      "rtc_gpio": 2,
+      "adc_unit": 1,
+      "adc_channel": 1,
+      "strapping": {
+        "default_pull": "浮空",
+        "function": "MTMS 复位采样",
+        "warning": "芯片手册将此脚列为 strapping 脚；复位期间勿由外设主动驱动。"
+      },
+      "io_mux_signals": [
+        "JTAG_MTMS",
+        "SPI2_MISO"
+      ],
+      "jtag_pad_pin": true
+    },
+    "3": {
+      "gpio": 3,
+      "name": "GPIO3",
+      "rtc_gpio": 3,
+      "adc_unit": 1,
+      "adc_channel": 2,
+      "strapping": {
+        "default_pull": "浮空",
+        "function": "SDIO 从机输出边沿",
+        "warning": "与 GPIO25 的复位电平一起决定 SDIO 从机时序。"
+      },
+      "io_mux_signals": [
+        "JTAG_MTDI"
+      ],
+      "jtag_pad_pin": true
+    },
+    "4": {
+      "gpio": 4,
+      "name": "GPIO4",
+      "rtc_gpio": 4,
+      "adc_unit": 1,
+      "adc_channel": 3,
+      "io_mux_signals": [
+        "JTAG_MTCK",
+        "SPI2_HD"
+      ],
+      "jtag_pad_pin": true
+    },
+    "5": {
+      "gpio": 5,
+      "name": "GPIO5",
+      "rtc_gpio": 5,
+      "adc_unit": 1,
+      "adc_channel": 4,
+      "io_mux_signals": [
+        "JTAG_MTDO",
+        "SPI2_WP"
+      ],
+      "jtag_pad_pin": true
+    },
+    "6": {
+      "gpio": 6,
+      "name": "GPIO6",
+      "rtc_gpio": 6,
+      "adc_unit": 1,
+      "adc_channel": 5,
+      "io_mux_signals": [
+        "SPI2_CLK"
+      ]
+    },
+    "7": {
+      "gpio": 7,
+      "name": "GPIO7",
+      "strapping": {
+        "default_pull": "浮空",
+        "function": "JTAG 信号源",
+        "warning": "该采样的作用取决于 JTAG 相关 eFuse。"
+      },
+      "io_mux_signals": [
+        "SPI2_MOSI"
+      ]
+    },
+    "8": {
+      "gpio": 8,
+      "name": "GPIO8"
+    },
+    "9": {
+      "gpio": 9,
+      "name": "GPIO9"
+    },
+    "10": {
+      "gpio": 10,
+      "name": "GPIO10",
+      "io_mux_signals": [
+        "SPI2_CS0"
+      ]
+    },
+    "11": {
+      "gpio": 11,
+      "name": "GPIO11",
+      "io_mux_signals": [
+        "UART0_TX"
+      ],
+      "uart0_default_pin": true
+    },
+    "12": {
+      "gpio": 12,
+      "name": "GPIO12",
+      "io_mux_signals": [
+        "UART0_RX"
+      ],
+      "uart0_default_pin": true
+    },
+    "13": {
+      "gpio": 13,
+      "name": "GPIO13",
+      "io_mux_signals": [
+        "USB_DN"
+      ],
+      "usb_jtag_pin": true
+    },
+    "14": {
+      "gpio": 14,
+      "name": "GPIO14",
+      "io_mux_signals": [
+        "USB_DP"
+      ],
+      "usb_jtag_pin": true
+    },
+    "15": {
+      "gpio": 15,
+      "name": "GPIO15",
+      "notes": "SPICS1：带 PSRAM 的芯片/模组占用此脚；WROOM-1-N4 可作为 GPIO。"
+    },
+    "16": {
+      "gpio": 16,
+      "name": "GPIO16",
+      "reserved_flash": true,
+      "notes": "SPI0/1 Flash 专用引脚，不用于应用外设。"
+    },
+    "17": {
+      "gpio": 17,
+      "name": "GPIO17",
+      "reserved_flash": true,
+      "notes": "SPI0/1 Flash 专用引脚，不用于应用外设。"
+    },
+    "18": {
+      "gpio": 18,
+      "name": "GPIO18",
+      "reserved_flash": true,
+      "notes": "SPI0/1 Flash 专用引脚，不用于应用外设。"
+    },
+    "19": {
+      "gpio": 19,
+      "name": "GPIO19",
+      "reserved_flash": true,
+      "notes": "VDD_SPI 给 Flash 供电，本配置保留。"
+    },
+    "20": {
+      "gpio": 20,
+      "name": "GPIO20",
+      "reserved_flash": true,
+      "notes": "SPI0/1 Flash 专用引脚，不用于应用外设。"
+    },
+    "21": {
+      "gpio": 21,
+      "name": "GPIO21",
+      "reserved_flash": true,
+      "notes": "SPI0/1 Flash 专用引脚，不用于应用外设。"
+    },
+    "22": {
+      "gpio": 22,
+      "name": "GPIO22",
+      "reserved_flash": true,
+      "notes": "SPI0/1 Flash 专用引脚，不用于应用外设。"
+    },
+    "23": {
+      "gpio": 23,
+      "name": "GPIO23"
+    },
+    "24": {
+      "gpio": 24,
+      "name": "GPIO24"
+    },
+    "25": {
+      "gpio": 25,
+      "name": "GPIO25",
+      "strapping": {
+        "default_pull": "浮空",
+        "function": "SDIO 从机采样边沿",
+        "warning": "与 MTDI (GPIO3) 的复位电平一起决定 SDIO 从机时序。"
+      }
+    },
+    "26": {
+      "gpio": 26,
+      "name": "GPIO26",
+      "strapping": {
+        "default_pull": "浮空",
+        "function": "联合下载模式",
+        "warning": "GPIO28 和 GPIO27 都为低时，GPIO26 也须为低才进入联合下载模式 1。"
+      }
+    },
+    "27": {
+      "gpio": 27,
+      "name": "GPIO27",
+      "strapping": {
+        "default_pull": "弱上拉",
+        "function": "联合下载模式和 ROM 串口日志",
+        "warning": "与 GPIO26、GPIO28 一起决定下载模式；也可能影响 ROM 日志。"
+      }
+    },
+    "28": {
+      "gpio": 28,
+      "name": "GPIO28",
+      "strapping": {
+        "default_pull": "弱上拉",
+        "function": "启动模式",
+        "warning": "复位采样为高时从 SPI Flash 启动；拉低可能进入下载模式。"
+      }
+    }
+  },
+  "signals": {
+    "GPIO_OUTPUT": {
+      "signal_id": "GPIO_OUTPUT",
+      "peripheral": "GPIO",
+      "category": "GPIO",
+      "role": "OUTPUT",
+      "direction": "output",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "GPIO_INPUT": {
+      "signal_id": "GPIO_INPUT",
+      "peripheral": "GPIO",
+      "category": "GPIO",
+      "role": "INPUT",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "GPIO_EXTI": {
+      "signal_id": "GPIO_EXTI",
+      "peripheral": "GPIO",
+      "category": "GPIO",
+      "role": "EXTI",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "UART0_TX": {
+      "signal_id": "UART0_TX",
+      "peripheral": "UART0",
+      "category": "UART",
+      "role": "TX",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART0_RX": {
+      "signal_id": "UART0_RX",
+      "peripheral": "UART0",
+      "category": "UART",
+      "role": "RX",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_TX": {
+      "signal_id": "UART1_TX",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "TX",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_RX": {
+      "signal_id": "UART1_RX",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "RX",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_RTS": {
+      "signal_id": "UART1_RTS",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "RTS",
+      "direction": "output",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "UART1_CTS": {
+      "signal_id": "UART1_CTS",
+      "peripheral": "UART1",
+      "category": "UART",
+      "role": "CTS",
+      "direction": "input",
+      "idf_component": "esp_driver_uart",
+      "matrix_routable": true
+    },
+    "I2C0_SDA": {
+      "signal_id": "I2C0_SDA",
+      "peripheral": "I2C0",
+      "category": "I2C",
+      "role": "SDA",
+      "direction": "bidir",
+      "idf_component": "esp_driver_i2c",
+      "matrix_routable": true
+    },
+    "I2C0_SCL": {
+      "signal_id": "I2C0_SCL",
+      "peripheral": "I2C0",
+      "category": "I2C",
+      "role": "SCL",
+      "direction": "bidir",
+      "idf_component": "esp_driver_i2c",
+      "matrix_routable": true
+    },
+    "SPI2_CLK": {
+      "signal_id": "SPI2_CLK",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "CLK",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_MOSI": {
+      "signal_id": "SPI2_MOSI",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "MOSI",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_MISO": {
+      "signal_id": "SPI2_MISO",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "MISO",
+      "direction": "input",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_CS0": {
+      "signal_id": "SPI2_CS0",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "CS0",
+      "direction": "output",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_WP": {
+      "signal_id": "SPI2_WP",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "WP",
+      "direction": "bidir",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "SPI2_HD": {
+      "signal_id": "SPI2_HD",
+      "peripheral": "SPI2",
+      "category": "SPI",
+      "role": "HD",
+      "direction": "bidir",
+      "idf_component": "esp_driver_spi",
+      "matrix_routable": true
+    },
+    "LEDC_CH0": {
+      "signal_id": "LEDC_CH0",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH0",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH1": {
+      "signal_id": "LEDC_CH1",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH1",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH2": {
+      "signal_id": "LEDC_CH2",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH2",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH3": {
+      "signal_id": "LEDC_CH3",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH3",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH4": {
+      "signal_id": "LEDC_CH4",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH4",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "LEDC_CH5": {
+      "signal_id": "LEDC_CH5",
+      "peripheral": "LEDC",
+      "category": "LEDC",
+      "role": "CH5",
+      "direction": "output",
+      "idf_component": "esp_driver_ledc",
+      "matrix_routable": true
+    },
+    "ADC1_CH0": {
+      "signal_id": "ADC1_CH0",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH0",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH1": {
+      "signal_id": "ADC1_CH1",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH1",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH2": {
+      "signal_id": "ADC1_CH2",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH2",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH3": {
+      "signal_id": "ADC1_CH3",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH3",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH4": {
+      "signal_id": "ADC1_CH4",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH4",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "ADC1_CH5": {
+      "signal_id": "ADC1_CH5",
+      "peripheral": "ADC1",
+      "category": "ADC",
+      "role": "CH5",
+      "direction": "analog",
+      "idf_component": "esp_adc",
+      "matrix_routable": false
+    },
+    "USB_DN": {
+      "signal_id": "USB_DN",
+      "peripheral": "USB_SERIAL_JTAG",
+      "category": "System",
+      "role": "DN",
+      "direction": "bidir",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "matrix_routable": false
+    },
+    "USB_DP": {
+      "signal_id": "USB_DP",
+      "peripheral": "USB_SERIAL_JTAG",
+      "category": "System",
+      "role": "DP",
+      "direction": "bidir",
+      "idf_component": "esp_driver_usb_serial_jtag",
+      "matrix_routable": false
+    },
+    "JTAG_MTCK": {
+      "signal_id": "JTAG_MTCK",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTCK",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "JTAG_MTDO": {
+      "signal_id": "JTAG_MTDO",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTDO",
+      "direction": "output",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "JTAG_MTDI": {
+      "signal_id": "JTAG_MTDI",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTDI",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "JTAG_MTMS": {
+      "signal_id": "JTAG_MTMS",
+      "peripheral": "JTAG",
+      "category": "System",
+      "role": "MTMS",
+      "direction": "input",
+      "idf_component": "esp_driver_gpio",
+      "matrix_routable": false
+    },
+    "RMT_CH0": {
+      "signal_id": "RMT_CH0",
+      "peripheral": "RMT",
+      "category": "RMT",
+      "role": "CH0",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "RMT_CH1": {
+      "signal_id": "RMT_CH1",
+      "peripheral": "RMT",
+      "category": "RMT",
+      "role": "CH1",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "RMT_CH2": {
+      "signal_id": "RMT_CH2",
+      "peripheral": "RMT",
+      "category": "RMT",
+      "role": "CH2",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "RMT_CH3": {
+      "signal_id": "RMT_CH3",
+      "peripheral": "RMT",
+      "category": "RMT",
+      "role": "CH3",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_rmt"
+    },
+    "I2S0_BCLK": {
+      "signal_id": "I2S0_BCLK",
+      "peripheral": "I2S0",
+      "category": "I2S",
+      "role": "BCLK",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_i2s"
+    },
+    "I2S0_WS": {
+      "signal_id": "I2S0_WS",
+      "peripheral": "I2S0",
+      "category": "I2S",
+      "role": "WS",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_i2s"
+    },
+    "I2S0_DOUT": {
+      "signal_id": "I2S0_DOUT",
+      "peripheral": "I2S0",
+      "category": "I2S",
+      "role": "DOUT",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_i2s"
+    },
+    "I2S0_DIN": {
+      "signal_id": "I2S0_DIN",
+      "peripheral": "I2S0",
+      "category": "I2S",
+      "role": "DIN",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_i2s"
+    },
+    "I2S0_MCLK": {
+      "signal_id": "I2S0_MCLK",
+      "peripheral": "I2S0",
+      "category": "I2S",
+      "role": "MCLK",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_i2s"
+    },
+    "TWAI0_TX": {
+      "signal_id": "TWAI0_TX",
+      "peripheral": "TWAI0",
+      "category": "TWAI",
+      "role": "TX",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_twai"
+    },
+    "TWAI0_RX": {
+      "signal_id": "TWAI0_RX",
+      "peripheral": "TWAI0",
+      "category": "TWAI",
+      "role": "RX",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_twai"
+    },
+    "TWAI1_TX": {
+      "signal_id": "TWAI1_TX",
+      "peripheral": "TWAI1",
+      "category": "TWAI",
+      "role": "TX",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_twai"
+    },
+    "TWAI1_RX": {
+      "signal_id": "TWAI1_RX",
+      "peripheral": "TWAI1",
+      "category": "TWAI",
+      "role": "RX",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_twai"
+    },
+    "PCNT0_A": {
+      "signal_id": "PCNT0_A",
+      "peripheral": "PCNT0",
+      "category": "PCNT",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT0_B": {
+      "signal_id": "PCNT0_B",
+      "peripheral": "PCNT0",
+      "category": "PCNT",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT1_A": {
+      "signal_id": "PCNT1_A",
+      "peripheral": "PCNT1",
+      "category": "PCNT",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT1_B": {
+      "signal_id": "PCNT1_B",
+      "peripheral": "PCNT1",
+      "category": "PCNT",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT2_A": {
+      "signal_id": "PCNT2_A",
+      "peripheral": "PCNT2",
+      "category": "PCNT",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT2_B": {
+      "signal_id": "PCNT2_B",
+      "peripheral": "PCNT2",
+      "category": "PCNT",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT3_A": {
+      "signal_id": "PCNT3_A",
+      "peripheral": "PCNT3",
+      "category": "PCNT",
+      "role": "A",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "PCNT3_B": {
+      "signal_id": "PCNT3_B",
+      "peripheral": "PCNT3",
+      "category": "PCNT",
+      "role": "B",
+      "direction": "input",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_pcnt"
+    },
+    "MCPWM0_OUTA": {
+      "signal_id": "MCPWM0_OUTA",
+      "peripheral": "MCPWM0",
+      "category": "MCPWM",
+      "role": "OUTA",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_mcpwm"
+    },
+    "MCPWM0_OUTB": {
+      "signal_id": "MCPWM0_OUTB",
+      "peripheral": "MCPWM0",
+      "category": "MCPWM",
+      "role": "OUTB",
+      "direction": "output",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_mcpwm"
+    },
+    "PARLIO0_CLK": {
+      "signal_id": "PARLIO0_CLK",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "CLK",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D0": {
+      "signal_id": "PARLIO0_D0",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D0",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D1": {
+      "signal_id": "PARLIO0_D1",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D1",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D2": {
+      "signal_id": "PARLIO0_D2",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D2",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D3": {
+      "signal_id": "PARLIO0_D3",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D3",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D4": {
+      "signal_id": "PARLIO0_D4",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D4",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D5": {
+      "signal_id": "PARLIO0_D5",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D5",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D6": {
+      "signal_id": "PARLIO0_D6",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D6",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    },
+    "PARLIO0_D7": {
+      "signal_id": "PARLIO0_D7",
+      "peripheral": "PARLIO0",
+      "category": "PARLIO",
+      "role": "D7",
+      "direction": "bidir",
+      "matrix_routable": true,
+      "idf_component": "esp_driver_parlio"
+    }
+  }
+}

@@ -265,6 +265,27 @@ def validate_cmake_project_name(name: str) -> tuple[bool, str]:
     return True, ""
 
 
+# IDF v6.1 esp_hal_gpspi/{esp32c5,esp32c61}/include/soc/spi_pins.h,
+# MSPI_IOMUX_PIN_NUM_CS1. On a PSRAM-fitted package/module the hardware
+# catalogue still reserves its wired pad even when software disables PSRAM.
+_QUAD_PSRAM_CS = {"esp32c5": 15, "esp32c61": 14}
+
+
+def quad_psram_cs_gpio(chip_id: str) -> int | None:
+    return _QUAD_PSRAM_CS.get(chip_id)
+
+
+def project_reserved_gpios(hw_db: HardwareDBProtocol, project: ProjectConfig) -> dict[int, str]:
+    reserved = dict(hw_db.get_reserved_gpios(project.hardware))
+    cs = quad_psram_cs_gpio(project.hardware.chip_id)
+    # Physical package/variant reservations survive PSRAM being disabled;
+    # an explicitly enabled external PSRAM also needs this chip-select.
+    uses_psram = project.system.psram_mode != PsramMode.NONE and project.system.psram_size_mb != 0
+    if cs is not None and (cs in reserved or uses_psram):
+        reserved[cs] = "Reserved for Quad PSRAM (SPICS1)"
+    return reserved
+
+
 def create_default_project(hw_db: HardwareDBProtocol, target_type: TargetType = TargetType.MODULE,
                            chip_id: str = "esp32s3", module_id: str | None = "esp32s3_wroom1",
                            variant_id: str | None = "N16R8", project_name: str = "esp32s3_app",
@@ -279,6 +300,13 @@ def create_default_project(hw_db: HardwareDBProtocol, target_type: TargetType = 
                                    module_id=module_id if target_type == TargetType.MODULE else None,
                                    variant_id=variant_id if target_type == TargetType.MODULE else None),
     )
+    if target_type == TargetType.CHIP and chip_id in _QUAD_PSRAM_CS:
+        # A new bare-chip project has no selected module/Flash capacity.
+        # Match IDF's safe defaults; don't inherit the legacy S3 N16R8 template.
+        # This applies only to creation: reopening retains explicit settings.
+        project.system.flash_size_mb = 2
+        project.system.psram_mode = PsramMode.NONE
+        project.system.psram_size_mb = 0
     sync_hardware_variant(project, hw_db)
     return project
 

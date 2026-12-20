@@ -88,6 +88,8 @@ FAMILY_CHOICES = {
 # mode actually emitted by the generator, not "Octal".
 NATIVE_PSRAM = {
     "esp32": (PsramMode.QUAD, "四线 (Quad)", "QUAD"),
+    "esp32c5": (PsramMode.QUAD, "四线 (Quad)", "QUAD"),
+    "esp32c61": (PsramMode.QUAD, "四线 (Quad)", "QUAD"),
     "esp32p4": (PsramMode.OCTAL, "十六线 (HEX)", "HEX"),
     "esp32s31": (PsramMode.OCTAL, "八线 (Octal)", "OCT"),
 }
@@ -133,6 +135,7 @@ LIMITS = {
 CAP_LIMITS = {
     ("twai", "bitrate"): "twai_max_bitrate_hz", ("twai", "data_bitrate"): "twai_max_data_bitrate_hz",
     ("i2c", "clk_speed_hz"): "i2c_max_speed_hz", ("spi", "clock_speed_hz"): "spi_max_clock_hz",
+    ("ledc", "duty_resolution_bits"): "ledc_max_duty_resolution_bits",
 }
 GROUPS = (
     ("通信接口", ("uart", "i2c", "i3c", "spi", "i2s", "twai", "emac")),
@@ -509,7 +512,7 @@ class PeripheralPanel(QWidget):
         # only the completed pair (USB_DN / USB_DP do not enable a driver).
         hw = self._project.hardware
         exposed = {p.gpio for p in self._hw_db.get_physical_pins(hw)}
-        reserved = self._hw_db.get_reserved_gpios(hw)
+        reserved = project_model.project_reserved_gpios(self._hw_db, self._project)
         trial = self._project.model_copy(deep=True)
         try:
             for gpio, signal in zip(gpios, ("USB_DN", "USB_DP"), strict=True):
@@ -602,7 +605,7 @@ class PeripheralPanel(QWidget):
         note.hide()
         form.addRow(note)
         hw = self._project.hardware
-        reserved = self._hw_db.get_reserved_gpios(hw)
+        reserved = project_model.project_reserved_gpios(self._hw_db, self._project)
         exposed = {pin.gpio for pin in self._hw_db.get_physical_pins(hw) if pin.gpio is not None}
         # Query the router once per available pin, not once per (pin, signal).
         available = {}
@@ -726,6 +729,9 @@ class PeripheralPanel(QWidget):
         elif family == "display_cam" and name == "interface":
             choices = {"MIPI_DSI0": ("MIPI_DSI",), "MIPI_CSI0": ("MIPI_CSI",)}.get(
                 instance, ("RGB", "I8080", "DVP"))
+        elif family == "parlio" and name == "data_width":
+            choices = tuple(n for n in (1, 2, 4, 8, 16)
+                            if n <= getattr(self._caps, "parlio_max_data_width", 16))
         elif name == "dma_burst_size" and family in {"spi", "parlio", "display_cam"}:
             choices = (0, 4, 8, 16, 32, 64, 128)
         elif family == "emac" and name == "dma_burst_len":
@@ -782,7 +788,7 @@ class PeripheralPanel(QWidget):
 
     def _limits(self, family, config, name, val):
         limit_attr = CAP_LIMITS.get((family, name))
-        if limit_attr and self._caps:
+        if limit_attr and self._caps and hasattr(self._caps, limit_attr):
             maximum = getattr(self._caps, limit_attr)
             minimum = min(maximum, max(1, config.bitrate)) if name == "data_bitrate" else 1
             return minimum, maximum

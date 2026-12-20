@@ -1,0 +1,276 @@
+{
+  "module_id": "esp32c61_wroom1",
+  "display_name": "ESP32-C61-WROOM-1",
+  "chip_id": "esp32c61",
+  "package_name": "28 引脚 + EPAD",
+  "has_pcb_antenna": true,
+  "physical_pins": [
+    {
+      "pin_number": 1,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "left",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 2,
+      "name": "3V3",
+      "pin_type": "power",
+      "side": "left",
+      "order_on_side": 1
+    },
+    {
+      "pin_number": 3,
+      "name": "EN",
+      "pin_type": "en",
+      "side": "left",
+      "order_on_side": 2
+    },
+    {
+      "pin_number": 4,
+      "name": "IO4",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 3,
+      "gpio": 4
+    },
+    {
+      "pin_number": 5,
+      "name": "IO5",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 4,
+      "gpio": 5
+    },
+    {
+      "pin_number": 6,
+      "name": "IO6",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 5,
+      "gpio": 6
+    },
+    {
+      "pin_number": 7,
+      "name": "IO7",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 6,
+      "gpio": 7
+    },
+    {
+      "pin_number": 8,
+      "name": "IO0",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 7,
+      "gpio": 0
+    },
+    {
+      "pin_number": 9,
+      "name": "IO1",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 8,
+      "gpio": 1
+    },
+    {
+      "pin_number": 10,
+      "name": "IO8",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 9,
+      "gpio": 8
+    },
+    {
+      "pin_number": 11,
+      "name": "IO29",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 10,
+      "gpio": 29
+    },
+    {
+      "pin_number": 12,
+      "name": "NC/IO14",
+      "pin_type": "nc",
+      "side": "left",
+      "order_on_side": 11,
+      "description": "本目录中的 N8R2/N8R8 均已用 GPIO14 连接封装内 PSRAM（SPICS1），此焊盘不能作为 GPIO 使用。"
+    },
+    {
+      "pin_number": 13,
+      "name": "IO12",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 12,
+      "gpio": 12
+    },
+    {
+      "pin_number": 14,
+      "name": "IO13",
+      "pin_type": "gpio",
+      "side": "left",
+      "order_on_side": 13,
+      "gpio": 13
+    },
+    {
+      "pin_number": 15,
+      "name": "IO9",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 13,
+      "gpio": 9
+    },
+    {
+      "pin_number": 16,
+      "name": "IO25",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 12,
+      "gpio": 25
+    },
+    {
+      "pin_number": 17,
+      "name": "IO26",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 11,
+      "gpio": 26
+    },
+    {
+      "pin_number": 18,
+      "name": "IO27",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 10,
+      "gpio": 27
+    },
+    {
+      "pin_number": 19,
+      "name": "IO28",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 9,
+      "gpio": 28
+    },
+    {
+      "pin_number": 20,
+      "name": "IO22",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 8,
+      "gpio": 22
+    },
+    {
+      "pin_number": 21,
+      "name": "IO23",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 7,
+      "gpio": 23
+    },
+    {
+      "pin_number": 22,
+      "name": "NC",
+      "pin_type": "nc",
+      "side": "right",
+      "order_on_side": 6,
+      "description": "未连接。"
+    },
+    {
+      "pin_number": 23,
+      "name": "IO24",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 5,
+      "gpio": 24
+    },
+    {
+      "pin_number": 24,
+      "name": "RX0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 4,
+      "gpio": 10
+    },
+    {
+      "pin_number": 25,
+      "name": "TX0",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 3,
+      "gpio": 11
+    },
+    {
+      "pin_number": 26,
+      "name": "IO3",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 2,
+      "gpio": 3
+    },
+    {
+      "pin_number": 27,
+      "name": "IO2",
+      "pin_type": "gpio",
+      "side": "right",
+      "order_on_side": 1,
+      "gpio": 2
+    },
+    {
+      "pin_number": 28,
+      "name": "GND",
+      "pin_type": "gnd",
+      "side": "right",
+      "order_on_side": 0
+    },
+    {
+      "pin_number": 29,
+      "name": "EPAD",
+      "pin_type": "epad",
+      "side": "center",
+      "order_on_side": 0,
+      "description": "裸露接地焊盘。"
+    }
+  ],
+  "unexposed_gpios": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "variants": {
+    "N8R2": {
+      "variant_id": "N8R2",
+      "display_name": "N8R2 · 8 MB Flash / 2 MB PSRAM",
+      "flash_size_mb": 8,
+      "flash_mode": "qio",
+      "psram_size_mb": 2,
+      "psram_mode": "quad",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [
+        14
+      ],
+      "notes": "ESP32-C61HR2；8 MB Quad SPI Flash，2 MB Quad SPI PSRAM。SPICS1 已占用 GPIO14。"
+    },
+    "N8R8": {
+      "variant_id": "N8R8",
+      "display_name": "N8R8 · 8 MB Flash / 8 MB PSRAM",
+      "flash_size_mb": 8,
+      "flash_mode": "qio",
+      "psram_size_mb": 8,
+      "psram_mode": "quad",
+      "vdd_spi_voltage": "3.3V",
+      "reserved_gpios": [
+        14
+      ],
+      "notes": "ESP32-C61HR8；8 MB Quad SPI Flash，8 MB Quad SPI PSRAM。SPICS1 已占用 GPIO14。"
+    }
+  },
+  "default_variant": "N8R2"
+}

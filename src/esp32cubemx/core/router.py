@@ -2,7 +2,7 @@
 from .contracts import (ChipSpec, Diagnostic, DiagnosticSeverity, GpioCapabilities, GpioMode,
                         HardwareDBProtocol, PeripheralSignalDef, PinAssignment, ProjectConfig,
                         PsramMode, ResolvedPinView, RoutingType, SignalDirection)
-from .project_model import enable_routed_peripheral
+from .project_model import enable_routed_peripheral, project_reserved_gpios
 
 _GPIO_MODES = {"GPIO_OUTPUT": GpioMode.OUTPUT, "GPIO_INPUT": GpioMode.INPUT,
                "GPIO_EXTI": GpioMode.EXTI_FALLING}
@@ -132,7 +132,7 @@ class SignalRouter:
     def build_resolved_pin_views(self, project: ProjectConfig,
                                  diagnostics: list[Diagnostic] | None = None) -> list[ResolvedPinView]:
         chip = self.hw_db.get_chip(project.hardware.chip_id)
-        reserved = dict(self.hw_db.get_reserved_gpios(project.hardware))
+        reserved = project_reserved_gpios(self.hw_db, project)
         if project.system.psram_mode == PsramMode.OCTAL:
             for gpio, caps in chip.gpios.items():
                 if caps.octal_mem_pin:

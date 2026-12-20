@@ -1,0 +1,17 @@
+{
+  "meta": {"schema_version": "1.0", "project_name": "c5_dual_twai_fd", "idf_version": "6.1"},
+  "hardware": {"target_type": "module", "chip_id": "esp32c5", "module_id": "esp32c5_wroom1", "variant_id": "N16R8"},
+  "system": {"cpu_freq_mhz": 240, "flash_size_mb": 16, "psram_mode": "quad", "psram_size_mb": 8, "console_channel": "usb_serial_jtag"},
+  "pins": {
+    "6":  {"gpio": 6,  "signal_id": "TWAI0_TX", "user_label": "CAN_A_TX"},
+    "8":  {"gpio": 8,  "signal_id": "TWAI0_RX", "user_label": "CAN_A_RX", "gpio_mode": "input"},
+    "9":  {"gpio": 9,  "signal_id": "TWAI1_TX", "user_label": "CAN_B_TX"},
+    "10": {"gpio": 10, "signal_id": "TWAI1_RX", "user_label": "CAN_B_RX", "gpio_mode": "input"}
+  },
+  "peripherals": {
+    "twai": {
+      "TWAI0": {"enabled": true, "enable_fd": true, "bitrate": 500000, "data_bitrate": 5000000},
+      "TWAI1": {"enabled": true, "enable_fd": true, "bitrate": 500000, "data_bitrate": 5000000}
+    }
+  }
+}

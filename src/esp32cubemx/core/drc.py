@@ -3,10 +3,11 @@ from collections import defaultdict
 
 from .contracts import (ChipSpec, Diagnostic, DiagnosticSeverity, HardwareDBProtocol,
                         PeripheralCapabilities, ProjectConfig, PsramMode, RouterProtocol, RoutingType,
-                        SignalDirection)
+                        SignalDirection, TargetType)
 from .partitions import PartitionManager
 from .project_model import (adc_dma_for_instance, adc_oneshot_for_instance, console_and_otg_diagnostics,
-                            effective_ap_credentials, peripheral_inventory, usb_otg_high_speed_for_instance)
+                            effective_ap_credentials, peripheral_inventory, project_reserved_gpios,
+                            quad_psram_cs_gpio, usb_otg_high_speed_for_instance)
 from .router import _fixed_signal_matches
 
 _ERROR = DiagnosticSeverity.ERROR
@@ -53,7 +54,9 @@ def _peripheral_checks(project: ProjectConfig, chip: ChipSpec, caps: PeripheralC
                      "请改选列出的实例并重新分配引脚，或禁用此配置、切回原芯片。")
 
     for name, cfg in sorted(p.twai.items()):
-        if not cfg.enabled:
+        # The instance diagnostic above already explains targets with no TWAI,
+        # such as C61. Calling such a target "classic CAN only" is misleading.
+        if not cfg.enabled or not caps.twai_instances:
             continue
         if cfg.enable_fd and not caps.twai_supports_fd:
             emit("TWAI_FD_NOT_SUPPORTED", _ERROR, name,
@@ -73,8 +76,16 @@ def _peripheral_checks(project: ProjectConfig, chip: ChipSpec, caps: PeripheralC
             emit("TWAI_BITRATE_EXCEEDED", _ERROR, name, f"{name}：{'；'.join(reasons)}。",
                  "请按目标上限设置仲裁段速率；使用 CAN FD 时，数据段速率也须在上限内且不低于仲裁段。")
 
+    for name in inventory["parlio"]:
+        cfg = p.parlio.get(name)
+        if cfg and cfg.enabled and cfg.data_width > caps.parlio_max_data_width:
+            emit("PARLIO_WIDTH_NOT_SUPPORTED", _ERROR, name,
+                 f"{chip.display_name} 的 {name} 最多支持 {caps.parlio_max_data_width} 位，"
+                 f"当前配置为 {cfg.data_width} 位。",
+                 "请降低并行位宽并重新分配数据引脚。")
+
     for name, cfg in sorted(p.rmt.items()):
-        if cfg.enabled and cfg.with_dma and not caps.rmt_supports_dma:
+        if caps.rmt_channels and cfg.enabled and cfg.with_dma and not caps.rmt_supports_dma:
             emit("RMT_DMA_NOT_SUPPORTED", _ERROR, name,
                  f"{name} 请求了 DMA，但 {chip.display_name} 的 RMT 不支持 DMA。",
                  "请关闭该通道的 DMA 选项并使用 RMT 内部存储，或更换目标芯片。")
@@ -162,7 +173,8 @@ class DRCEngine:
         hardware = project.hardware
         system = project.system
         chip = self.hw_db.get_chip(hardware.chip_id)
-        reserved = self.hw_db.get_reserved_gpios(hardware)
+        reserved = project_reserved_gpios(self.hw_db, project)
+        quad_cs = quad_psram_cs_gpio(hardware.chip_id)
         diagnostics: list[Diagnostic] = []
         assigned: dict[str, list[int]] = defaultdict(list)
 
@@ -180,7 +192,10 @@ class DRCEngine:
             if not signal.startswith("GPIO_"):
                 assigned[signal].append(gpio)
 
-            if caps and caps.reserved_flash:
+            if gpio == quad_cs and gpio in reserved:
+                emit("PIN_QUAD_PSRAM_RESERVED", _ERROR, gpio, "此引脚已用作四线 PSRAM 的片选 SPICS1。",
+                     "请将外设信号移到存储总线以外的 GPIO。")
+            elif caps and caps.reserved_flash:
                 emit("PIN_FLASH_RESERVED", _ERROR, gpio, "此引脚已分配给 Flash 存储总线。",
                      "请将信号移到不连接 Flash 的引脚。")
             elif gpio in reserved or (caps and caps.octal_mem_pin and system.psram_mode == PsramMode.OCTAL):
@@ -235,6 +250,14 @@ class DRCEngine:
             diagnostics.append(Diagnostic(code="PSRAM_NOT_SUPPORTED", severity=_ERROR, peripheral="PSRAM",
                 message=f"{chip.display_name} 不支持当前启用的外部 PSRAM。",
                 suggestion="请关闭 PSRAM 并将容量设为 0，或选择支持 PSRAM 的芯片。"))
+        if (quad_cs is not None and hardware.target_type == TargetType.MODULE and hardware.module_id
+                and system.psram_mode != PsramMode.NONE and system.psram_size_mb != 0):
+            module = self.hw_db.get_module(hardware.module_id)
+            variant = module.variants.get(hardware.variant_id or module.default_variant)
+            if variant is not None and not variant.psram_size_mb:
+                diagnostics.append(Diagnostic(code="PSRAM_VARIANT_NOT_FITTED", severity=_ERROR, peripheral="PSRAM",
+                    message=f"{variant.display_name} 没有板载 PSRAM，不能在此模组配置中启用。",
+                    suggestion="请关闭 PSRAM，或切换到实际带 PSRAM 的模组变体。"))
         if project.partitions.use_custom_table:
             _, partition_diagnostics = PartitionManager().resolve_layout(project.partitions, system.flash_size_mb)
             diagnostics.extend(partition_diagnostics)

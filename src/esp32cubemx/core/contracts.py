@@ -186,6 +186,9 @@ class PeripheralCapabilities(BaseModel):
     twai_max_bitrate_hz: int = 1_000_000
     twai_max_data_bitrate_hz: int = 5_000_000
     ledc_channels: int = 8
+    # Legacy profiles keep the original 14-bit UI/generator limit. New
+    # hardware profiles can opt into wider enums defined by the target SDK.
+    ledc_max_duty_resolution_bits: int = Field(default=14, ge=1, le=20)
     mcpwm_instances: list[str] = Field(default_factory=list)
     rmt_channels: int = 4
     rmt_supports_dma: bool = False
@@ -196,6 +199,7 @@ class PeripheralCapabilities(BaseModel):
     dac_channels: list[str] = Field(default_factory=list)
     dac_supports_dma: bool = False
     parlio_instances: list[str] = Field(default_factory=list)
+    parlio_max_data_width: int = 16  # Equal TX/RX bus widths on the supported PARLIO targets.
     parlio_bitscrambler: bool = False
     sdmmc_instances: list[str] = Field(default_factory=list)
     emac_instances: list[str] = Field(default_factory=list)
