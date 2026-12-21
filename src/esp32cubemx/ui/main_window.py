@@ -1,16 +1,17 @@
 from inspect import Parameter, signature
 from pathlib import Path
 
-from PySide6.QtCore import QSignalBlocker, Qt
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit, QMainWindow,
     QMessageBox, QPushButton, QSplitter, QStackedWidget, QStyle, QTabWidget, QVBoxLayout, QWidget,
 )
 
+from ..ai.settings import AISettings, load_settings, qt_settings
 from ..codegen.generator import IdfV61CodeGenerator
 from ..core.contracts import (
-    CodeGenResult, DiagnosticSeverity, HardwareDBProtocol, HardwareSelection, TargetType, ThemeMode,
+    CodeGenResult, DiagnosticSeverity, HardwareDBProtocol, HardwareSelection, ProjectConfig, TargetType, ThemeMode,
 )
 from ..core.drc import DRCEngine
 from ..core.hardware_db import HardwareDB
@@ -30,6 +31,8 @@ except ModuleNotFoundError as exc:  # A separately installed UI can use the pane
     if exc.name != "esp32cubemx.core.partitions":
         raise
     PartitionManager = None
+from .ai_assistant_panel import AIAssistantPanel, backend_label
+from .ai_settings_dialog import AISettingsDialog
 from .chip_selector_dialog import ChipSelectorDialog
 from .code_preview_panel import CodePreviewPanel
 try:
@@ -69,6 +72,9 @@ class MainWindow(QMainWindow):
         self.project = None if start_empty else create_default_project(self.hw_db)
         self._path = None
         self._saved = None if start_empty else self.project.model_copy(deep=True)
+        self._ai_undo = None
+        self._ai_waiting_close = False
+        self._ai_store = qt_settings()
         self._theme = ThemeMode.DARK
         self._last_module = (
             (self.project.hardware.module_id, self.project.hardware.variant_id)
@@ -129,6 +135,19 @@ class MainWindow(QMainWindow):
         theme = self._action(view, "主题切换", self._switch_theme)
         reset_view_act = self._action(view, "适应画布 (Reset View)", self.canvas.reset_view)
         tools = self.menuBar().addMenu("工具")
+        try:
+            ai_settings = load_settings(self._ai_store, environ={})
+        except ValueError:
+            ai_settings = AISettings()
+        self.ai_panel = AIAssistantPanel(self, ai_settings)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.ai_panel)
+        self.ai_panel.hide()
+        self.ai_panel.settings_requested.connect(self._ai_settings)
+        self.ai_panel.preview_pins.connect(self.canvas.set_preview_gpios)
+        self.ai_panel.idle.connect(self._ai_idle)
+        tools.addAction(self.ai_panel.toggleViewAction())
+        self._action(tools, "AI 设置", self._ai_settings)
+        tools.addSeparator()
         check_act = self._action(tools, "运行 DRC", self._check)
         csv_act = self._action(tools, "导出引脚 CSV", lambda: self._export("csv"))
         md_act = self._action(tools, "导出引脚 Markdown", lambda: self._export("md"))
@@ -151,6 +170,7 @@ class MainWindow(QMainWindow):
         self.pin_search.returnPressed.connect(self._search)
         toolbar.addWidget(self.pin_search)
         toolbar.addAction(theme)
+        toolbar.addAction(self.ai_panel.toggleViewAction())
         toolbar.addAction(generate)
         toolbar.widgetForAction(generate).setObjectName("primaryActionButton")
 
@@ -283,6 +303,8 @@ class MainWindow(QMainWindow):
 
     def _enter_welcome_state(self) -> None:
         self.project = None
+        self._ai_undo = None
+        self.ai_panel.reset_project()
         self._path = None
         self._saved = None
         self._errors = 0
@@ -315,6 +337,8 @@ class MainWindow(QMainWindow):
             if hw.chip_id != module.chip_id or hw.variant_id not in module.variants:
                 raise ValueError("模组、芯片或变体组合无效")
         sync_hardware_variant(project, self.hw_db)
+        self._ai_undo = None
+        self.ai_panel.reset_project()
         self.project = project
         self._path = path
         self._saved = project.model_copy(deep=True)
@@ -336,7 +360,81 @@ class MainWindow(QMainWindow):
             return self._save()
         return answer == QMessageBox.StandardButton.Discard
 
+    def confirm_ai_privacy(self, settings) -> bool:
+        key = "ai/privacyNoticeV1"
+        if self._ai_store.value(key, False, type=bool):
+            return True
+        box = QMessageBox(self)
+        box.setWindowTitle("首次使用 AI 助手")
+        box.setTextFormat(Qt.TextFormat.PlainText)
+        box.setText(
+            f"本次使用：{backend_label(settings)}\n\n"
+            "发送后，所选模型可以看到你的提问、当前对话、芯片与模组、引脚和标签、"
+            "外设与参数，以及回答所需的规则检查结果。Wi-Fi 的 STA / AP 名称和密码"
+            "不会从工程发给模型。请勿在提问或引脚标签中手动写入秘密。\n\n"
+            "API 模式将这些内容发送到你设置的接口；Gemini / Codex CLI 使用自己的登录和模型服务。"
+            "若要留在本机，可在 AI 设置选择 Ollama 并使用本机地址。草稿须点“应用”才会修改工程。"
+        )
+        yes = box.addButton("同意并发送", QMessageBox.ButtonRole.AcceptRole)
+        no = box.addButton("取消", QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(no)
+        box.exec()
+        if box.clickedButton() is not yes:
+            return False
+        self._ai_store.setValue(key, True)
+        return True
+
+    def _ai_settings(self):
+        if self.ai_panel.busy:
+            self.statusBar().showMessage("请先停止当前 AI 请求，再切换模型。", 3000)
+            return
+        dialog = AISettingsDialog(self.ai_panel.settings, self._ai_store, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.ai_panel.set_settings(dialog.selected)
+        dialog.deleteLater()
+
+    def apply_ai_changes(self, draft, *, expected=None) -> bool:
+        current = self.project
+        if (current is None or not isinstance(draft, ProjectConfig) or current == draft
+                or (expected is not None and current != expected)):
+            return False
+        # Independently guard fields no AI tool has permission to change.
+        protected = ("wifi", "hardware", "meta", "components", "partitions")
+        if any(getattr(current, key) != getattr(draft, key) for key in protected):
+            return False
+        if any(pin.locked and draft.pins.get(gpio) != pin for gpio, pin in current.pins.items()):
+            return False
+        self._ai_undo = self.project.model_copy(deep=True), draft.model_copy(deep=True)
+        self.project = draft.model_copy(deep=True)
+        # _saved and _path belong to the open document. Applying is not a save.
+        self.refresh_all()
+        return True
+
+    def can_undo_ai_changes(self) -> bool:
+        return self._ai_undo is not None and self.project == self._ai_undo[1]
+
+    def undo_ai_changes(self) -> bool:
+        # Replacing the whole document after subsequent manual edits would lose them.
+        if not self.can_undo_ai_changes() or self.ai_panel.busy:
+            return False
+        self.project = self._ai_undo[0]
+        self._ai_undo = None
+        self.refresh_all()
+        self.ai_panel._say("提示", "已撤销本次 AI 修改，工程恢复到应用前。")
+        return True
+
+    def _ai_idle(self):
+        if self._ai_waiting_close:
+            self._ai_waiting_close = False
+            QTimer.singleShot(0, self.close)
+
     def closeEvent(self, event):
+        if self.ai_panel.busy:
+            # Do not destroy a running QThread or freeze the event loop in wait().
+            self._ai_waiting_close = True
+            self.ai_panel.stop()
+            event.ignore()
+            return
         if self._allow_replace():
             super().closeEvent(event)
         else:
@@ -612,5 +710,8 @@ class MainWindow(QMainWindow):
             self.tabs.setTabText(0, f"DRC 诊断 ({self._errors}E / {self._warnings}W)")
             self.tabs.setTabText(self._store_tab, f"组件商店 ({len(self.project.components.dependencies)})")
             self._update_status()
+            if self._ai_undo is not None and self.project != self._ai_undo[1]:
+                self._ai_undo = None
+            self.ai_panel.sync_project()
         finally:
             self._refreshing = False

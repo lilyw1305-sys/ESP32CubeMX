@@ -98,6 +98,46 @@ ESP32-S31 需要使用 `idf.py --preview build`。生成结果取决于目标芯
 
 > **分享工程前请检查 Wi-Fi 凭据。** `.esp32mx` 和生成的 C 文件可能包含明文密码。请先替换为示例值，再上传或发送给他人。
 
+## AI 助手
+
+从 **工具 → AI 设置** 选择兼容 API 服务、本地 Ollama，或本机已登录的 Gemini CLI / Codex CLI；再打开 **工具 → AI 助手**。例如可以问「保留锁定引脚，给这块板找一对 I²C 引脚，并检查冲突」。
+
+助手在草稿中试配并调用现有 DRC。界面直接显示引脚、外设和系统设置的变更，以及新增或解决的诊断。按 **应用** 才写入当前工程并标记为未保存，按 **放弃** 丢弃草稿，也可撤销最近一次 AI 应用。代码生成仍由原有生成器完成。
+
+### 服务配置和隐私
+
+- API 支持 DeepSeek、通义千问、Kimi、智谱、OpenAI、Gemini 的 OpenAI 兼容端点，也支持 Ollama 和自定义端点。地址填写兼容 API 的基础 URL（通常以 `/v1` 结尾），不要加 `/chat/completions`。请选择支持工具调用的模型；预设的模型名可修改。
+- API 模式只发送需求、精简的工程摘要和必要的工具结果。Wi-Fi STA/AP 的 SSID 和密码不会进入模型上下文，也不能由 AI 修改。**自己输入的文字会发送给所选模型，不要把密钥、设备密码或其他私密信息贴进对话。**
+- API Key 可用环境变量 `ESP32CUBEMX_AI_KEY`，无界面 CLI 不读取桌面 QSettings。基础 URL 和模型可用 `ESP32CUBEMX_AI_BASE_URL`、`ESP32CUBEMX_AI_MODEL` 覆盖。只有主动选中记住 Key 才会写入系统的 QSettings；它不是系统凭据保险库。使用 Ollama 时，本地运行支持工具调用的模型，并将地址保持在回环地址。CLI 后端使用自己的登录和额度，安装与登录不由 CubeMX 代办。
+- 工程变更需要确认。生成的工程仍可能包含你手工填写的 Wi-Fi 凭据，分享项目或生成结果前应再检查。
+
+### CLI 和 MCP
+
+安装源码后可用 `esp32cubemx-cli`；打包版在 Windows 上运行 `esp32cubemx-cli.exe`。例如在 PowerShell 中：
+
+```powershell
+esp32cubemx-cli info examples/esp32c5/c5_dual_twai_fd.esp32mx --json
+esp32cubemx-cli drc examples/esp32c5/c5_dual_twai_fd.esp32mx
+esp32cubemx-cli generate examples/esp32c5/c5_dual_twai_fd.esp32mx -o out/c5
+esp32cubemx-cli ask my_project.esp32mx "检查引脚冲突" --backend ollama
+esp32cubemx-cli ai setup gemini --dry-run
+esp32cubemx-cli ai setup codex --dry-run
+esp32cubemx-cli mcp --root .
+```
+
+`ask` 默认只预览变更；明确加 `--yes` 才写回。先用 `ai setup ... --dry-run` 核对 MCP 注册内容，再移除 `--dry-run`。已有客户端配置会保留；注册与使用模型是不同的操作。 在 CubeMX 内选择 CLI 后端不需要全局注册，它会为当次请求临时挂载自己的 MCP。MCP 只应授权包含相关工程的目录，不要把整个用户主目录当根目录。
+
+### 打包与离线测试
+
+```powershell
+python -m pip install -e . pytest pytest-qt pyinstaller
+python -m pytest -q
+python -m PyInstaller --clean --noconfirm ESP32CubeMX-GUI.spec
+python -m PyInstaller --clean --noconfirm ESP32CubeMX-CLI.spec
+```
+
+两个打包目标分别生成桌面程序与控制台程序；若打包后的桌面程序需要启动 Gemini CLI 或 Codex CLI 后端，请将两个产物放在同一目录。运行原有项目功能不需要设置 AI；自动化测试使用虚拟模型和模拟响应，不调用在线模型。
+
 ## 许可证
 
 ESP32CubeMX 采用 [MIT 许可证](LICENSE)。第三方依赖及所选 ESP-IDF 组件遵循各自的许可证。
