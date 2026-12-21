@@ -92,7 +92,8 @@ class TestC5Acceptance(unittest.TestCase):
                     patch.object(QFileDialog, "getExistingDirectory", return_value=temp), \
                     patch.object(QMessageBox, "warning") as warning, \
                     patch.object(QMessageBox, "information") as info:
-                file_menu = window.menuBar().actions()[0].menu()
+                menu_actions = window.menuBar().actions()  # Keep the parent QAction alive on PySide6 6.10.
+                file_menu = menu_actions[0].menu()
                 actions = file_menu.actions()
                 next(a for a in actions if "打开工程" in a.text()).trigger()
                 app.processEvents()
