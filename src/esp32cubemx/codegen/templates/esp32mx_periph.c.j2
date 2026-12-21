@@ -106,6 +106,7 @@ esp_err_t esp32mx_init_all(void)
             .bit_timing.sp_permill = {{ t.config.sp_permill }},
 {% endif %}
 {% if t.config.enable_fd %}
+            /* The application selects FD/BRS per transmitted frame (header.fdf, header.brs). */
             .data_timing.bitrate = {{ t.config.data_bitrate }},
 {% if t.config.data_sp_permill %}
             .data_timing.sp_permill = {{ t.config.data_sp_permill }},

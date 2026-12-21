@@ -70,13 +70,22 @@ class HardwareDB:
             for g, caps in self.get_chip(hw.chip_id).gpios.items()
             if caps.reserved_flash
         }
+        # The bare C5 catalogue depicts the HR2/HR8 package, whose PSRAM
+        # is wired to GPIO15 independently of the software configuration.
+        # The separate WROOM-1-N4 module profile leaves GPIO15 available.
+        if hw.target_type is TargetType.CHIP and hw.chip_id == "esp32c5":
+            reserved.setdefault(15, "Reserved for integrated Quad PSRAM on ESP32-C5HR2/HR8")
         if hw.target_type is TargetType.MODULE:
             module = self._selected_module(hw)
             variant_id = hw.variant_id or module.default_variant
             if variant_id not in module.variants:
                 raise KeyError(f"Unknown variant {variant_id!r} for {module.module_id!r}")
-            for g in module.variants[variant_id].reserved_gpios:
-                reserved.setdefault(g, f"Reserved for Octal PSRAM on {variant_id}")
+            variant = module.variants[variant_id]
+            memory = {"quad": "Quad PSRAM", "octal": "Octal PSRAM"}.get(
+                variant.psram_mode.value, "module memory"
+            )
+            for g in variant.reserved_gpios:
+                reserved.setdefault(g, f"Reserved for {memory} on {variant_id}")
         return reserved
 
     def get_physical_pins(self, hw: HardwareSelection) -> list[PhysicalPin]:

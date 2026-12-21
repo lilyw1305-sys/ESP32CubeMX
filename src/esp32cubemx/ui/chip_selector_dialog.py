@@ -216,10 +216,15 @@ class ChipSelectorDialog(QDialog):
         self.details.setText("\n".join((f"芯片架构：{arch}", f"最高主频：{chip.max_cpu_freq_mhz} MHz",
                                       gpio_line, f"PSRAM 支持：{'是' if chip.has_psram_support else '否'}")))
         # The frozen schema exposes radio presence, not the Wi-Fi generation. Only label
-        # known 802.11ax parts as Wi-Fi 6 (Espressif C6/S31 Series Datasheets, Overview).
+        # known 802.11ax parts as Wi-Fi 6 (Espressif series datasheets).
         radios = []
         if chip.has_wifi:
-            radios.append("Wi-Fi 6" if chip.chip_id in {"esp32c6", "esp32s31"} else "Wi-Fi")
+            radios.append({
+                "esp32c5": "双频 Wi-Fi 6",
+                "esp32c6": "Wi-Fi 6",
+                "esp32c61": "Wi-Fi 6",
+                "esp32s31": "Wi-Fi 6",
+            }.get(chip.chip_id, "Wi-Fi"))
         if chip.has_ble:
             radios.append("BLE")
         if chip.has_ieee802154:

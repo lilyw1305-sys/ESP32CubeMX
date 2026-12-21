@@ -8,7 +8,8 @@ from esp32cubemx.core import project_model
 from esp32cubemx.core.contracts import CodeGenResult, GeneratedFile, ProjectConfig
 from .merger import UserCodeMerger
 
-SUPPORTED_TARGETS = ("esp32", "esp32s3", "esp32c3", "esp32c6", "esp32p4", "esp32s31")
+SUPPORTED_TARGETS = ("esp32", "esp32s3", "esp32c3", "esp32c5", "esp32c6", "esp32c61",
+                     "esp32p4", "esp32s31")
 
 _FILES = {
     "CMakeLists.txt": "root_CMakeLists.txt",
@@ -244,7 +245,7 @@ def _advanced(project, chip, pins, drivers, declarations, warnings):
     target = chip.idf_target
     classic = target == "esp32"
     block_size = 64 if classic else 48
-    half = 2 if target in ("esp32c3", "esp32c6") else 4
+    half = 2 if target in ("esp32c3", "esp32c5", "esp32c6") else 4
     occupied = set()
     for n, name, c in _enabled(per.rmt, "RMT_CH", chip, warnings):
         direction = _token(c.direction.lower(), ("tx", "rx"))
@@ -406,6 +407,9 @@ def _phase3(project, chip, pins, drivers, declarations, warnings):
     for n, name, c in _enabled(per.parlio, "PARLIO", chip, warnings):
         direction = _token(c.direction.lower(), ("tx", "rx"))
         width = _token(c.data_width, (1, 2, 4, 8, 16))
+        max_width = getattr(caps, "parlio_max_data_width", 16)
+        if width > max_width:
+            raise ValueError(f"{name}: {target} 的 PARLIO 数据位宽上限为 {max_width} 位。")
         signals = ["CLK", *(f"D{i}" for i in range(width))]
         io = routed(name, signals, signals if direction == "tx" else ())
         if io is None:
@@ -564,7 +568,8 @@ class IdfV61CodeGenerator:
             if getattr(chip, "has_psram_support", True):
                 requested = "OCT" if sys.psram_mode.value == "octal" else "QUAD"
                 # IDF v6.1 target-specific esp_psram/Kconfig.spiram choices.
-                psram_bus = {"esp32": "QUAD", "esp32p4": "HEX", "esp32s31": "OCT"}.get(target, requested)
+                psram_bus = {"esp32": "QUAD", "esp32c5": "QUAD", "esp32c61": "QUAD",
+                             "esp32p4": "HEX", "esp32s31": "OCT"}.get(target, requested)
                 if psram_bus != requested:
                     warnings.append(f"{target} 的 PSRAM 仅支持 {psram_bus} 模式，已使用芯片原生模式。")
             else:
@@ -695,7 +700,8 @@ TRY(spi_bus_initialize(SPI{n}_HOST, &cfg, {dma}));""")
             if c.clk_cfg not in clocks:
                 raise ValueError(f"{target} 不支持 LEDC 时钟源 {c.clk_cfg!r}；可选 {', '.join(sorted(clocks))}。")
             clock = c.clk_cfg
-            bits = _token(c.duty_resolution_bits, tuple(range(1, 15)))
+            bits = _between(c.duty_resolution_bits, 1, getattr(caps, "ledc_max_duty_resolution_bits", 14),
+                            f"{name} duty resolution")
             if not 0 <= c.duty_percent <= 100 or c.frequency_hz < 1:
                 raise ValueError(f"{name}: invalid frequency or duty")
             drivers.add("ledc")

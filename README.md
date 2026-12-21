@@ -85,12 +85,16 @@ python3 -m venv .venv
 | --- | --- |
 | ESP32 | ESP32-WROOM-32 |
 | ESP32-C3 | ESP32-C3-MINI-1 |
+| ESP32-C5 | ESP32-C5-WROOM-1 |
 | ESP32-C6 | ESP32-C6-WROOM-1 |
+| ESP32-C61 | ESP32-C61-WROOM-1 |
 | ESP32-S3 | ESP32-S3-WROOM-1 |
 | ESP32-P4 | 仅芯片视图 |
 | ESP32-S31（预览） | ESP32-S31-WROOM-1 |
 
 ESP32-S31 需要使用 `idf.py --preview build`。生成结果取决于目标芯片和已启用的外设。USB OTG、显示、摄像头等配置提供引脚或初始化提示，以太网仍需按开发板配置 PHY 和时钟。上板前请核对模组规格和开发板原理图。
+
+新增两款的可复现样例：[ESP32-C5 双路 CAN FD](examples/esp32c5/README.md) · [ESP32-C61 传感器节点](examples/esp32c61/README.md)。
 
 > **分享工程前请检查 Wi-Fi 凭据。** `.esp32mx` 和生成的 C 文件可能包含明文密码。请先替换为示例值，再上传或发送给他人。
 

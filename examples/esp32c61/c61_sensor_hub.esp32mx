@@ -1,0 +1,25 @@
+{
+  "meta": {"project_name": "c61_sensor_hub", "idf_version": "6.1"},
+  "hardware": {
+    "target_type": "module", "chip_id": "esp32c61",
+    "module_id": "esp32c61_wroom1", "variant_id": "N8R2"
+  },
+  "system": {
+    "cpu_freq_mhz": 160, "flash_size_mb": 8, "psram_mode": "quad", "psram_size_mb": 2,
+    "console_channel": "usb_serial_jtag", "wifi_enabled": false
+  },
+  "pins": {
+    "1":  {"gpio": 1,  "signal_id": "ADC1_CH0", "user_label": "SENSE"},
+    "22": {"gpio": 22, "signal_id": "UART2_TX", "user_label": "SENSOR_TX"},
+    "23": {"gpio": 23, "signal_id": "UART2_RX", "user_label": "SENSOR_RX"},
+    "24": {"gpio": 24, "signal_id": "LEDC_CH0", "user_label": "STATUS_PWM"},
+    "25": {"gpio": 25, "signal_id": "I2C0_SDA", "user_label": "SENSOR_SDA"},
+    "26": {"gpio": 26, "signal_id": "I2C0_SCL", "user_label": "SENSOR_SCL"}
+  },
+  "peripherals": {
+    "uart": {"UART2": {"enabled": true, "baud_rate": 115200}},
+    "i2c":  {"I2C0": {"enabled": true}},
+    "adc":  {"ADC1": {"enabled": true, "mode": "oneshot"}},
+    "ledc": {"LEDC_CH0": {"enabled": true, "frequency_hz": 1000, "duty_percent": 25}}
+  }
+}
