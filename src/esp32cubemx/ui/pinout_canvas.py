@@ -45,6 +45,7 @@ class PinoutCanvas(QGraphicsView):
         self._topology = None
         self._gpio_items = {}
         self._highlight = None
+        self._ai_preview_gpios = frozenset()
         self._pan = None
         self._menu = None
         self._fit_size = None
@@ -396,11 +397,22 @@ class PinoutCanvas(QGraphicsView):
         lines.extend(d.message for d in pin.diagnostics)
         return "<qt>" + "<br>".join(escape(s) for s in lines) + "</qt>"
 
+    def set_preview_gpios(self, gpios) -> None:
+        """Outline draft changes without drawing or mutating the proposed assignments."""
+        self._ai_preview_gpios = frozenset(gpios)
+        self.highlight_gpio(self._highlight, center_on=False)
+
     def highlight_gpio(self, gpio: int | None, center_on: bool = True) -> None:
         self._highlight = gpio
         p = self.palette_colors
         for n, (box, _pin) in self._gpio_items.items():
-            box.setPen(QPen(QColor(p.pin_highlight if n == gpio else p.border), 3 if n == gpio else 1))
+            if n == gpio:
+                pen = QPen(QColor(p.pin_highlight), 3)
+            elif n in self._ai_preview_gpios:
+                pen = QPen(QColor(p.accent), 3, Qt.PenStyle.DashLine)
+            else:
+                pen = QPen(QColor(p.border), 1)
+            box.setPen(pen)
         if center_on and gpio in self._gpio_items:
             self._fit_size = None
             self.centerOn(self._gpio_items[gpio][0])

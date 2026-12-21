@@ -99,6 +99,15 @@ def get_stylesheet(mode: ThemeMode) -> str:
     QSplitter::handle:horizontal {{ width: 4px; }}
     QSplitter::handle:vertical {{ height: 4px; }}
     QSplitter::handle:hover {{ background: {p.accent}; }}
+    QDockWidget#aiAssistantDock::title {{ color: {p.text_primary}; background: {p.bg_panel};
+        border-bottom: 1px solid {p.border}; padding: 5px 9px; }}
+    QPlainTextEdit#aiTranscript, QPlainTextEdit#aiPrompt, QPlainTextEdit#aiDiff {{
+        padding: 6px; border-radius: 4px; selection-background-color: {p.accent}; }}
+    QPlainTextEdit#aiPrompt:focus {{ border-color: {p.accent}; }}
+    QFrame#aiChangesCard {{ background: {p.bg_panel}; border: 1px solid {p.accent}; border-radius: 6px; }}
+    QFrame#aiChangesCard QLabel {{ background: transparent; }}
+    QLabel#aiCardTitle, QLabel#aiProvider {{ font-weight: 600; }}
+    QLabel#aiGuide, QLabel#aiProgress {{ color: {p.text_muted}; }}
     QFrame#hardwareSpecCard {{ background: {p.bg_panel}; border: 1px solid {p.border};
         border-radius: 8px; }}
     QFrame#hardwareSpecCard QLabel {{ background: transparent; }}
