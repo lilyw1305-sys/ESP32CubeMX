@@ -43,7 +43,7 @@ def _run_request(settings, original, draft, prompt, history, cancel):
 
         return run_cli_agent(
             draft if draft is not None else original, prompt, settings.provider,
-            original=original, cancel_event=cancel,
+            original=original, cancel_event=cancel, history=history,
         )
     from ..ai.agent import run_agent
     from ..ai.llm_client import OpenAICompatibleClient
