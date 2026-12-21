@@ -24,11 +24,42 @@ def project():
     return p
 
 
+def codex_events(reply, status="completed", server="esp32cubemx"):
+    return "\n".join(json.dumps(event) for event in (
+        {"type": "item.completed", "item": {"type": "mcp_tool_call", "server": server,
+         "tool": "get_project_summary", "status": status, "result": {"content": [{"text": "summary"}]}}},
+        {"type": "item.completed", "item": {"type": "agent_message", "text": reply}},
+        {"type": "turn.completed"},
+    ))
+
+
+@pytest.mark.parametrize("stream", [
+    codex_events("blocked", status="failed"),
+    codex_events("not our server", server="other"),
+    codex_events("truncated").rsplit("\n", 1)[0],
+    "invalid JSON",
+])
+def test_codex_refuses_unverified_completion(project, monkeypatch, stream):
+    monkeypatch.setattr(cli, "_verified", lambda name, **kw: [name])
+    monkeypatch.setattr(cli, "_invoke", lambda *a: stream)
+    before = project.model_dump_json()
+    with pytest.raises(cli.CliBackendError, match="未接受草稿"):
+        cli.run_cli_agent(project, "检查工程", "codex-cli")
+    assert project.model_dump_json() == before
+
+
 @pytest.fixture
 def vendor(monkeypatch):
     monkeypatch.setattr(cli, "_verified", lambda name, **kw: [name])
     def mock(fn):
-        monkeypatch.setattr(cli, "_invoke", fn)
+        def invoke(args, *rest):
+            reply = fn(args, *rest)
+            if args[0] != "codex":
+                return reply
+            assert "--json" in args and args[args.index("--sandbox") + 1] == "read-only"
+            assert 'mcp_servers.esp32cubemx.default_tools_approval_mode="approve"' in args
+            return codex_events(reply)
+        monkeypatch.setattr(cli, "_invoke", invoke)
     return mock
 
 

@@ -131,7 +131,7 @@ def _verified(name: str, *, setup: bool = False, cancel: Event | None = None,
     elif name == "codex":
         good = ("--ask-for-approval" in top and all(x in sub for x in (
             "--skip-git-repo-check", "--sandbox", "--ephemeral", "--ignore-user-config", "--config",
-            "--color", "--disable", "stdin",
+            "--color", "--disable", "--json", "stdin",
         )))
     else:
         good = all(x in top for x in ("--prompt", "--output-format", "--allowed-mcp-server-names",
@@ -175,9 +175,11 @@ def _config_args(name: str, executable: list[str], work: Path, data: Path) -> li
         options = ["web_search=\"disabled\"", "project_doc_max_bytes=0",
                    f"mcp_servers.{_SERVER}.command=" + json.dumps(mcp[0], ensure_ascii=False),
                    f"mcp_servers.{_SERVER}.args=" + json.dumps(mcp[1:], ensure_ascii=False),
-                   f"mcp_servers.{_SERVER}.required=true"]
+                   f"mcp_servers.{_SERVER}.required=true",
+                   # Only the ephemeral server above can operate on the masked draft.
+                   f'mcp_servers.{_SERVER}.default_tools_approval_mode="approve"']
         args = executable + ["-a", "never", "exec", "--ignore-user-config", "--ephemeral",
-                             "--skip-git-repo-check", "--sandbox", "read-only", "--color", "never"]
+                             "--skip-git-repo-check", "--sandbox", "read-only", "--color", "never", "--json"]
         # Only tools of the scoped MCP server are needed in this noninteractive job.
         for feature in ("shell_tool", "unified_exec", "apps", "hooks", "multi_agent",
                         "browser_use", "computer_use", "in_app_browser", "remote_plugin", "code_mode"):
@@ -258,6 +260,39 @@ def _invoke(args: list[str], prompt: str, cwd: Path, cancel: Event | None, deadl
         if len(response) > _OUTPUT_LIMIT:
             raise CliBackendError("本机 CLI 输出超过限制。")
         return response.decode("utf-8", "replace").strip()
+
+
+def _codex_reply(stream: str) -> str:
+    """A zero exit code alone does not prove the noninteractive tools ran."""
+    summary = finished = False
+    reply = ""
+    try:
+        for line in stream.splitlines():
+            if not line.strip():
+                continue
+            event = json.loads(line)
+            kind = event["type"]
+            if kind == "turn.failed":
+                raise ValueError
+            if kind == "turn.completed":
+                finished = True
+            if kind != "item.completed":
+                continue
+            item = event["item"]
+            if item["type"] == "mcp_tool_call" and item.get("server") == _SERVER:
+                if item.get("status") != "completed" or item.get("error"):
+                    raise CliBackendError("Codex 无法调用工程工具，请检查 MCP 审批与连接；未接受草稿。")
+                if item.get("tool") == "get_project_summary" and item.get("result"):
+                    summary = True
+            elif item["type"] == "agent_message":
+                reply = item["text"]
+        if not finished or not isinstance(reply, str):
+            raise ValueError
+    except (KeyError, TypeError, ValueError, RecursionError):
+        raise CliBackendError("Codex 未返回完整的执行结果；未接受草稿。") from None
+    if not summary:
+        raise CliBackendError("Codex 未读取工程摘要，请检查 MCP 审批与连接；未接受草稿。")
+    return reply
 
 
 def _local_bytes(path: Path, limit: int) -> bytes:
@@ -346,7 +381,7 @@ def run_cli_agent(project: ProjectConfig, prompt: str, backend: str, *, cancel_e
     prior = [{"role": m["role"], "content": redact_text(seed, m["content"][:4096])}
              for m in (history or [])[-12:]
              if isinstance(m, dict) and m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str)]
-    instruction = ("你是 ESP32CubeMX 的中文助手。仅使用 esp32cubemx MCP 的确定性工具；先读取当前工程摘要。"
+    instruction = ("你是 ESP32CubeMX 的中文助手。仅使用 esp32cubemx MCP 的确定性工具；每轮先调用 get_project_summary 读取工程摘要。"
                    "只读问题不要改动；需修改时只用工具，最后运行 DRC。不要访问其他文件、凭据或命令。"
                    + ("\n之前的对话（供理解上下文）：\n" + json.dumps(prior, ensure_ascii=False) if prior else "")
                    + "\n本轮需求：\n"
@@ -368,7 +403,9 @@ def run_cli_agent(project: ProjectConfig, prompt: str, backend: str, *, cancel_e
                 save_project(shadow, data / _DRAFT)
                 args = _config_args(name, exe, work, data)
                 raw = _invoke(args, instruction, work, cancel_event, deadline)
-                if name == "gemini":
+                if name == "codex":
+                    raw = _codex_reply(raw)
+                else:
                     try:
                         raw = json.loads(raw)["response"]
                         if not isinstance(raw, str):

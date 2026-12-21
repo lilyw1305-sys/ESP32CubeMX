@@ -69,7 +69,8 @@ def ask(qtbot, panel, text):
 def test_discovery_and_readonly(qtbot, window):
     w = window
     assert not w.ai_panel.guide.isHidden() and not w.ai_panel.send_button.isEnabled()
-    tools_menu = next(a.menu() for a in w.menuBar().actions() if a.text() == "工具")
+    menu_actions = w.menuBar().actions()  # Keep the QAction wrappers alive on PySide6 6.10.
+    tools_menu = next(a.menu() for a in menu_actions if a.text() == "工具")
     assert {"AI 助手", "AI 设置"} <= {a.text() for a in tools_menu.actions()}
     p, calls = setup_request(w)
     before = w.project.model_copy(deep=True)
