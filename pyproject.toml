@@ -15,6 +15,9 @@ dependencies = [
     "Jinja2>=3.1.0",
 ]
 
+[project.scripts]
+esp32cubemx-cli = "esp32cubemx.cli:main"
+
 [project.gui-scripts]
 esp32cubemx = "esp32cubemx.main:run"
 
